@@ -2,66 +2,50 @@
 <html lang="my">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>ထိုင်း • မြန်မာ • အင်္ဂလိပ် • ကမ္ဘောဒီးယား စမတ်ဘာသာပြန် & အင်တာဗျူး လက်ထောက်</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans Myanmar, Noto Sans Thai, Noto Sans Khmer, Inter -->
+    <!-- Google Fonts: Pyidaungsu / Noto Sans Myanmar, Noto Sans Thai, Noto Sans Khmer, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        /* Fallback baseline layout styles in case Tailwind CDN is slow or offline */
+        *, *::before, *::after { box-sizing: border-box; }
         body {
-            font-family: 'Inter', 'Noto Sans Myanmar', 'Noto Sans Thai', 'Noto Sans Khmer', sans-serif;
+            margin: 0;
+            font-family: 'Inter', 'Pyidaungsu', 'Noto Sans Myanmar', 'Noto Sans Thai', 'Noto Sans Khmer', sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
-            padding-bottom: env(safe-area-inset-bottom, 16px);
+            padding-bottom: env(safe-area-inset-bottom, 20px);
             -webkit-tap-highlight-color: transparent;
         }
-        .lang-my { font-family: 'Noto Sans Myanmar', sans-serif; line-height: 1.75; }
+        .hidden { display: none !important; }
+        .lang-my { font-family: 'Pyidaungsu', 'Noto Sans Myanmar', sans-serif; line-height: 1.75; }
         .lang-th { font-family: 'Noto Sans Thai', sans-serif; line-height: 1.7; }
         .lang-en { font-family: 'Inter', sans-serif; line-height: 1.6; }
         .lang-km { font-family: 'Noto Sans Khmer', sans-serif; line-height: 1.85; }
         button, select, input, textarea { touch-action: manipulation; }
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
 
-        /* Pulse animation for audio playing & mic listening */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.88); opacity: 0.85; }
-            100% { transform: scale(1.45); opacity: 0; }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
-        .speaking-indicator::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 9999px;
-            border: 2px solid #2563eb;
-            animation: pulse-ring 1.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-        }
+        .animate-spin-fast { animation: spin 0.9s linear infinite; }
 
         @keyframes mic-wave {
             0%, 100% { height: 6px; }
             50% { height: 22px; }
         }
-        .wave-bar {
-            animation: mic-wave 0.9s ease-in-out infinite;
-        }
+        .wave-bar { animation: mic-wave 0.9s ease-in-out infinite; }
         .wave-bar:nth-child(2) { animation-delay: 0.15s; }
         .wave-bar:nth-child(3) { animation-delay: 0.3s; }
         .wave-bar:nth-child(4) { animation-delay: 0.45s; }
@@ -70,30 +54,18 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-900">
 
-    <!-- Mobile Restricted Viewer / In-App Browser Warning Banner -->
-    <div id="mobileViewerWarning" class="hidden bg-amber-50 border-b border-amber-300 px-4 py-3 text-amber-950">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
-            <div class="flex items-start gap-2.5">
-                <span class="text-lg leading-none">📱</span>
-                <p class="lang-my font-medium">
-                    <b>ဖုန်းဖြင့် အသုံးပြုနေပါသလား?</b> ဖိုင်ကို Messenger/File Preview ထဲတွင် ဖွင့်ထားပါက ရပ်တန့်နိုင်ပါသည်။ အပြည့်အဝ အလုပ်လုပ်ရန် <b>Chrome</b> သို့မဟုတ် <b>Safari</b> ဖြင့် ဖွင့်ပါ။
-                </p>
-            </div>
-            <button id="dismissMobileWarnBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-bold text-xs shrink-0 lang-my">
-                နားလည်ပါပြီ
-            </button>
-        </div>
-    </div>
-
     <!-- Top Navigation Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
-                    <i data-lucide="languages" class="w-5 h-5"></i>
+                    <!-- Crisp Inline SVG Translate Icon -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+                    </svg>
                 </div>
-                <div>
-                    <h1 class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 leading-tight lang-my">
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 leading-tight truncate lang-my">
                         ထိုင်း • မြန်မာ • အင်္ဂလိပ် • ကမ္ဘောဒီးယား
                     </h1>
                     <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block">4-Language Smart Translator & Live Interview Assistant</p>
@@ -101,13 +73,15 @@
             </div>
 
             <!-- Right Header Controls -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 <span id="connectionStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span class="lang-my">အသင့်ဖြစ်ပါပြီ</span>
                 </span>
-                <button id="openHistoryBtn" class="relative flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 font-medium text-xs sm:text-sm transition-all">
-                    <i data-lucide="book-marked" class="w-4 h-4 text-blue-600"></i>
+                <button id="openHistoryBtn" type="button" class="relative flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 font-medium text-xs sm:text-sm transition-all">
+                    <svg class="w-4 h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><polyline points="10 2 10 10 13 7 16 10 16 2"/>
+                    </svg>
                     <span class="lang-my hidden sm:inline">မှတ်တမ်း & စကားလုံးများ</span>
                     <span class="lang-my sm:hidden">မှတ်တမ်း</span>
                     <span id="savedBadgeCount" class="ml-0.5 px-1.5 py-0.5 text-xs font-semibold rounded-full bg-blue-600 text-white hidden">0</span>
@@ -119,47 +93,53 @@
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[92vw]"></div>
 
-    <!-- Main App Mode Switcher (Text & Image vs Live Interview) -->
+    <!-- Main App Mode Switcher (Tab 1: Text & Image vs Tab 2: Live Interview) -->
     <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
         <div class="bg-slate-200/75 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 max-w-xl mx-auto shadow-inner">
-            <button id="modeTextBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-600 shadow-xs transition-all lang-my">
-                <i data-lucide="type" class="w-4 h-4"></i>
+            <button id="modeTextBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-600 shadow-xs transition-all lang-my">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>
+                </svg>
                 <span>စာသားနှင့် ပုံ ဘာသာပြန်</span>
             </button>
-            <button id="modeInterviewBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my">
-                <i data-lucide="mic" class="w-4 h-4 text-rose-500"></i>
+            <button id="modeInterviewBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my">
+                <svg class="w-4 h-4 text-rose-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
                 <span>အင်တာဗျူး / တိုက်ရိုက်စကားပြော</span>
             </button>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: TEXT & IMAGE INSTANT AUTO-TRANSLATOR MODE                     -->
+    <!-- TAB 1: TEXT & IMAGE INSTANT AUTO-TRANSLATOR MODE                      -->
     <!-- ===================================================================== -->
     <main id="textTranslatorView" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
 
         <!-- Language Mode Selector Bar -->
         <div class="bg-white p-2 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0" id="sourceLangTabs">
-                <button data-lang="auto" class="lang-tab active flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow-xs whitespace-nowrap">
+                <button type="button" data-lang="auto" class="lang-tab active flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow-xs whitespace-nowrap">
                     ✨ အလိုအလျောက် (Auto)
                 </button>
-                <button data-lang="th" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button type="button" data-lang="th" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     🇹🇭 ထိုင်း (Thai)
                 </button>
-                <button data-lang="my" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button type="button" data-lang="my" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     🇲🇲 မြန်မာ (Myanmar)
                 </button>
-                <button data-lang="km" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button type="button" data-lang="km" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     🇰🇭 ကမ္ဘောဒီးယား (Khmer)
                 </button>
-                <button data-lang="en" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button type="button" data-lang="en" class="lang-tab flex-1 lg:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     🇬🇧 အင်္ဂလိပ် (English)
                 </button>
             </div>
 
             <div class="hidden xl:flex items-center gap-2 text-xs text-slate-500 px-2">
-                <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i>
+                <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
                 <span class="lang-my">စာရိုက်ထည့်လိုက်သည်နှင့် ကျန် (၃) ဘာသာသို့ အလိုအလျောက် ပြန်ပေးပါမည်</span>
             </div>
         </div>
@@ -173,18 +153,24 @@
                         <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                         <span class="lang-my">စာရိုက်ထည့်ပါ (အလိုအလျောက် ဘာသာပြန်ပါမည်)</span>
                     </span>
-                    <span id="autoTypingStatus" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 animate-pulse lang-my">
-                        <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
-                        ဘာသာပြန်နေပါသည်...
+                    <span id="autoTypingStatus" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 lang-my">
+                        <svg class="w-3.5 h-3.5 animate-spin-fast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+                        </svg>
+                        <span>ဘာသာပြန်နေသည်...</span>
                     </span>
                 </div>
                 <div class="flex items-center gap-1">
-                    <button id="pasteBtn" title="Paste from clipboard" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors flex items-center gap-1 text-xs font-medium">
-                        <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                    <button type="button" id="pasteBtn" title="Paste from clipboard" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors flex items-center gap-1 text-xs font-medium">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3a1 1 0 0 0-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10"/><path d="m17 10 4 4-4 4"/>
+                        </svg>
                         <span class="hidden sm:inline lang-my">ကူးထည့်ရန်</span>
                     </button>
-                    <button id="clearInputBtn" title="Clear all" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors hidden">
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                    <button type="button" id="clearInputBtn" title="Clear all" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors hidden">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -193,11 +179,15 @@
             <div id="imagePreviewWrapper" class="hidden px-4 sm:px-6 pt-4">
                 <div class="relative inline-block group rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs max-w-full">
                     <img id="imagePreview" src="" alt="Uploaded preview" class="max-h-56 w-auto object-contain rounded-2xl">
-                    <button id="removeImageBtn" type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-slate-900/75 hover:bg-rose-600 text-white flex items-center justify-center shadow-md backdrop-blur-xs transition-colors" title="ပုံဖယ်ရှားရန်">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <button id="removeImageBtn" type="button" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-slate-900/75 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-colors" title="ပုံဖယ်ရှားရန်">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                        </svg>
                     </button>
-                    <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-900/70 text-white text-[11px] font-medium backdrop-blur-xs flex items-center gap-1.5">
-                        <i data-lucide="scan-text" class="w-3.5 h-3.5 text-blue-300"></i>
+                    <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/>
+                        </svg>
                         <span id="ocrStatusOverlay" class="lang-my">ပုံပါစာသားကို ဖတ်၍ ဘာသာပြန်ပါမည်</span>
                     </div>
                 </div>
@@ -229,17 +219,23 @@
                     <input type="file" id="imageFileInput" accept="image/*" class="hidden">
                     
                     <button type="button" id="uploadImageBtn" class="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 active:scale-95 text-slate-700 text-xs sm:text-sm font-medium shadow-2xs transition-all">
-                        <i data-lucide="camera" class="w-4 h-4 text-blue-600"></i>
+                        <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+                        </svg>
                         <span class="lang-my">ပုံ / ကင်မရာ</span>
                     </button>
 
                     <button type="button" id="quickVoiceInputBtn" class="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-xs sm:text-sm font-semibold shadow-2xs transition-all">
-                        <i data-lucide="mic" class="w-4 h-4 text-indigo-600"></i>
+                        <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
                         <span id="quickVoiceBtnLabel" class="lang-my">အသံဖြင့်ပြောရန်</span>
                     </button>
 
                     <button type="button" id="speakSourceBtn" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-600 transition-all hidden" title="အသံထွက်နားထောင်ရန်">
-                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
                     </button>
                 </div>
 
@@ -247,7 +243,9 @@
                     <span id="charCount" class="text-xs text-slate-400 font-medium">0 / 3000</span>
                     
                     <button type="button" id="translateBtn" class="min-h-[44px] flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-xs transition-all disabled:opacity-50 disabled:pointer-events-none">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+                        </svg>
                         <span class="lang-my">ချက်ချင်းပြန်မည်</span>
                     </button>
                 </div>
@@ -267,8 +265,10 @@
                 </div>
 
                 <button id="bookmarkCurrentBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50 text-slate-700 text-xs sm:text-sm font-semibold transition-all active:scale-95">
-                    <i id="bookmarkStarIcon" data-lucide="star" class="w-4 h-4 text-slate-400 transition-colors"></i>
-                    <span id="bookmarkBtnLabel" class="lang-my">စကားလုံး မှတ်သားမည်</span>
+                    <svg id="bookmarkStarIcon" class="w-4 h-4 text-slate-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span id="bookmarkBtnLabel" class="lang-my">⭐ မှတ်ထားမည်</span>
                 </button>
             </div>
 
@@ -276,11 +276,10 @@
             <div id="extractedTextCard" class="hidden bg-slate-100/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5 lang-my" id="extractedCardTitle">
-                        <i data-lucide="scan-text" class="w-4 h-4 text-blue-600"></i>
                         ပုံထဲမှ ဖတ်ယူရရှိသော မူရင်းစာသား
                     </span>
-                    <button id="copyExtractedBtn" class="p-1.5 rounded-lg hover:bg-white text-slate-500 hover:text-blue-600 transition-colors text-xs flex items-center gap-1">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <button type="button" id="copyExtractedBtn" class="p-1.5 rounded-lg hover:bg-white text-slate-500 hover:text-blue-600 transition-colors text-xs flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                         <span>Copy</span>
                     </button>
                 </div>
@@ -298,11 +297,13 @@
                                 <h3 id="target1Title" class="font-bold text-sm text-slate-800 lang-my">မြန်မာ (Myanmar)</h3>
                             </div>
                             <div class="flex items-center gap-1">
-                                <button id="speakTarget1Btn" class="relative p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="အသံထွက်နားထောင်ရန်">
-                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <button type="button" id="speakTarget1Btn" class="relative p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="အသံနားထောင်ရန်">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                    </svg>
                                 </button>
-                                <button id="copyTarget1Btn" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="စာသားကူးယူရန်">
-                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                <button type="button" id="copyTarget1Btn" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="ကူးယူရန်">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -320,11 +321,13 @@
                                 <h3 id="target2Title" class="font-bold text-sm text-slate-800 lang-my">ကမ္ဘောဒီးယား (Khmer)</h3>
                             </div>
                             <div class="flex items-center gap-1">
-                                <button id="speakTarget2Btn" class="relative p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="အသံထွက်နားထောင်ရန်">
-                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <button type="button" id="speakTarget2Btn" class="relative p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="အသံနားထောင်ရန်">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                    </svg>
                                 </button>
-                                <button id="copyTarget2Btn" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="စာသားကူးယူရန်">
-                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                <button type="button" id="copyTarget2Btn" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="ကူးယူရန်">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -342,11 +345,13 @@
                                 <h3 id="target3Title" class="font-bold text-sm text-slate-800 lang-my">အင်္ဂလိပ် (English)</h3>
                             </div>
                             <div class="flex items-center gap-1">
-                                <button id="speakTarget3Btn" class="relative p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="အသံထွက်နားထောင်ရန်">
-                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <button type="button" id="speakTarget3Btn" class="relative p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="အသံနားထောင်ရန်">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                    </svg>
                                 </button>
-                                <button id="copyTarget3Btn" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="စာသားကူးယူရန်">
-                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                <button type="button" id="copyTarget3Btn" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="ကူးယူရန်">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -361,10 +366,12 @@
         <section id="recentQuickSection" class="pt-2">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-sm font-bold text-slate-700 flex items-center gap-2 lang-my">
-                    <i data-lucide="history" class="w-4 h-4 text-slate-500"></i>
-                    လတ်တလော အသုံးပြုထားသော စကားလုံးများ
+                    <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+                    </svg>
+                    <span>လတ်တလော အသုံးပြုထားသော စကားလုံးများ</span>
                 </h2>
-                <button id="viewAllHistoryLink" class="text-xs font-semibold text-blue-600 hover:text-blue-700 lang-my">
+                <button type="button" id="viewAllHistoryLink" class="text-xs font-semibold text-blue-600 hover:text-blue-700 lang-my">
                     အားလုံးကြည့်ရန် →
                 </button>
             </div>
@@ -376,7 +383,7 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: LIVE INTERVIEW & TWO-WAY CONVERSATION TRANSLATOR MODE         -->
+    <!-- TAB 2: LIVE INTERVIEW & TWO-WAY CONVERSATION TRANSLATOR MODE          -->
     <!-- ===================================================================== -->
     <section id="interviewModeView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
 
@@ -387,7 +394,7 @@
             <div class="bg-white rounded-3xl p-5 border-2 border-blue-100 shadow-xs flex flex-col justify-between gap-4">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                             HR
                         </div>
                         <div>
@@ -404,7 +411,9 @@
                 </div>
 
                 <button id="micInterviewerBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-md shadow-blue-600/20 transition-all lang-my">
-                    <i data-lucide="mic" class="w-5 h-5"></i>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                    </svg>
                     <span id="micInterviewerLabel">မေးခွန်းပြောရန် (နှိပ်ပါ)</span>
                 </button>
             </div>
@@ -413,12 +422,14 @@
             <div class="bg-white rounded-3xl p-5 border-2 border-emerald-100 shadow-xs flex flex-col justify-between gap-4">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>
+                            </svg>
                         </div>
                         <div>
                             <h2 class="text-sm sm:text-base font-bold text-slate-900 lang-my">တစ်ဖက်လူ (ဖြေကြားသူ)</h2>
-                            <p class="text-[11px] text-slate-500">Other Person / Candidate Speech</p>
+                            <p class="text-[11px] text-slate-500">Other Party / Candidate Speech</p>
                         </div>
                     </div>
                     <select id="candidateLangSelect" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 focus:outline-none focus:border-emerald-500 lang-my">
@@ -431,8 +442,10 @@
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <button id="micCandidateBtn" type="button" class="flex-1 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-md shadow-emerald-600/20 transition-all lang-my">
-                        <i data-lucide="ear" class="w-5 h-5"></i>
-                        <span id="micCandidateLabel">တစ်ဖက်လူ စကားဖမ်းရန် (နှိပ်ပါ)</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
+                        <span id="micCandidateLabel">တစ်ဖက်လူ စကားဖမ်းရန် 🎙️</span>
                     </button>
 
                     <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200/70 cursor-pointer text-xs font-semibold text-slate-700 select-none lang-my" title="တစ်ဖက်လူ စကားပြောနေသမျှ ဆက်တိုက် ဘာသာပြန်ပေးမည်">
@@ -463,12 +476,14 @@
             </button>
         </div>
 
-        <!-- Quick One-Tap HR Interview Questions (အင်တာဗျူး အမေးများသော မေးခွန်းများ) -->
+        <!-- Quick One-Tap HR Interview Questions (8 Common Workplace/HR Questions) -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <h3 class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2 lang-my">
-                    <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i>
-                    အင်တာဗျူး အမေးများသော မေးခွန်းများ (နှိပ်လိုက်သည်နှင့် တစ်ဖက်လူ ဘာသာစကားဖြင့် ပြန်ဆိုအသံထွက်ပေးပါမည်)
+                    <svg class="w-4 h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+                    </svg>
+                    <span>အင်တာဗျူး အမေးများသော မေးခွန်း (၈) ခု (နှိပ်လိုက်သည်နှင့် တစ်ဖက်လူ ဘာသာစကားဖြင့် ပြန်ဆိုအသံထွက်ပေးပါမည်)</span>
                 </h3>
             </div>
             <div id="presetQuestionsGrid" class="flex flex-wrap gap-2">
@@ -480,7 +495,9 @@
         <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
             <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="messages-square" class="w-4 h-4 text-indigo-600"></i>
+                    <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>
+                    </svg>
                     <h3 class="text-xs sm:text-sm font-bold text-slate-800 lang-my">တိုက်ရိုက် အင်တာဗျူး ဘာသာပြန် မှတ်တမ်း</h3>
                 </div>
                 <div class="flex items-center gap-2">
@@ -501,16 +518,18 @@
             <div id="interviewTranscriptList" class="p-4 sm:p-6 space-y-4 max-h-[520px] overflow-y-auto bg-slate-50/40">
                 <div id="interviewEmptyState" class="text-center py-10 px-4">
                     <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="mic-2" class="w-6 h-6"></i>
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
                     </div>
                     <p class="text-sm font-bold text-slate-700 lang-my">တိုက်ရိုက် အင်တာဗျူး ဘာသာပြန်စနစ် အသင့်ဖြစ်ပါပြီ</p>
                     <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto lang-my">
-                        အပေါ်ရှိ <b>“တစ်ဖက်လူ စကားဖမ်းရန်”</b> ခလုတ်ကို နှိပ်ထားပါက တစ်ဖက်လူ (ကမ္ဘောဒီးယား / ထိုင်း / မြန်မာ) ပြောသမျှကို သင့်ဘာသာစကားသို့ တိုက်ရိုက် ဘာသာပြန်ပြပေးပါမည်။
+                        အပေါ်ရှိ <b>“တစ်ဖက်လူ စကားဖမ်းရန် 🎙️”</b> ခလုတ်ကို နှိပ်ထားပါက တစ်ဖက်လူ (ကမ္ဘောဒီးယား / ထိုင်း / မြန်မာ) ပြောသမျှကို သင့်ဘာသာစကားသို့ တိုက်ရိုက် ဘာသာပြန်ပြပေးပါမည်။
                     </p>
                 </div>
             </div>
 
-            <!-- Manual Type Box inside Interview Mode (in case mic isn't used) -->
+            <!-- Manual Type Box inside Interview Mode -->
             <div class="p-3 sm:p-4 bg-white border-t border-slate-100 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <select id="quickChatSpeakerSelect" class="min-h-[44px] px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none lang-my">
                     <option value="candidate" selected>👤 တစ်ဖက်လူ</option>
@@ -518,7 +537,9 @@
                 </select>
                 <input type="text" id="interviewManualInput" placeholder="ဖုန်းကီးဘုတ်မိုက် 🎤 သို့မဟုတ် စာရိုက်၍ ပို့ပါ..." class="min-h-[44px] flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-400 focus:bg-white lang-my">
                 <button id="interviewManualSendBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 lang-my">
-                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
                     <span>ပို့မည်</span>
                 </button>
             </div>
@@ -526,41 +547,45 @@
 
     </section>
 
-    <!-- Slide-Over Drawer for History & Saved Vocabulary (Phrasebook) -->
+    <!-- Slide-Over Drawer for History & Saved Vocabulary -->
     <div id="historyDrawerBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden transition-opacity opacity-0"></div>
     <aside id="historyDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
         <!-- Drawer Header -->
         <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
                 </div>
                 <div>
                     <h2 class="font-bold text-slate-900 text-base lang-my">စကားလုံး မှတ်တမ်းများ</h2>
                     <p class="text-xs text-slate-500">4-Language History & Saved Vocabulary</p>
                 </div>
             </div>
-            <button id="closeDrawerBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
+            <button type="button" id="closeDrawerBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
             </button>
         </div>
 
         <!-- Drawer Filter Tabs -->
         <div class="p-3 bg-white border-b border-slate-100 space-y-3">
             <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
-                <button id="tabSavedOnly" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-2xs transition-all lang-my flex items-center justify-center gap-1.5">
-                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
-                    မှတ်သားထားသည် (<span id="savedCountLabel">0</span>)
+                <button type="button" id="tabSavedOnly" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-2xs transition-all lang-my flex items-center justify-center gap-1.5">
+                    <span>⭐ မှတ်သားထားသည် (<span id="savedCountLabel">0</span>)</span>
                 </button>
-                <button id="tabAllHistory" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my flex items-center justify-center gap-1.5">
-                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                    အားလုံး (<span id="historyCountLabel">0</span>)
+                <button type="button" id="tabAllHistory" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my flex items-center justify-center gap-1.5">
+                    <span>🕒 အားလုံး (<span id="historyCountLabel">0</span>)</span>
                 </button>
             </div>
 
             <!-- Search Input inside Drawer -->
             <div class="relative">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
                 <input type="text" id="drawerSearchInput" placeholder="ထိုင်း၊ မြန်မာ၊ ကမ္ဘောဒီးယား၊ အင်္ဂလိပ် ရှာဖွေရန်..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-blue-400 focus:bg-white transition-all lang-my">
             </div>
         </div>
@@ -572,66 +597,416 @@
 
         <!-- Drawer Footer -->
         <div class="p-3.5 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <button id="exportCsvBtn" class="text-blue-600 hover:text-blue-700 font-semibold px-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-1 lang-my">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                CSV သိမ်းမည်
+            <button type="button" id="exportCsvBtn" class="text-blue-600 hover:text-blue-700 font-semibold px-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-1 lang-my">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                <span>CSV သိမ်းမည်</span>
             </button>
-            <button id="clearHistoryBtn" class="text-rose-600 hover:text-rose-700 font-semibold px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors lang-my">
+            <button type="button" id="clearHistoryBtn" class="text-rose-600 hover:text-rose-700 font-semibold px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors lang-my">
                 မှတ်တမ်းအားလုံးဖျက်မည်
             </button>
         </div>
     </aside>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-        // Initialize Lucide Icons safely
-        try {
-            if (window.lucide) lucide.createIcons();
-        } catch (e) {}
+    // =========================================================================
+    // 1. SELF-CONTAINED LANGUAGE METADATA, SCRIPT DETECTOR & OFFLINE PHRASEBOOK
+    // =========================================================================
+    const LANGUAGE_META = {
+        th: { code: 'th', flag: '🇹🇭', name: 'ထိုင်း (Thai)', short: 'Thai', fontClass: 'lang-th', speechCode: 'th-TH' },
+        my: { code: 'my', flag: '🇲🇲', name: 'မြန်မာ (Myanmar)', short: 'Myanmar', fontClass: 'lang-my', speechCode: 'my-MM' },
+        km: { code: 'km', flag: '🇰🇭', name: 'ကမ္ဘောဒီးယား (Khmer)', short: 'Khmer', fontClass: 'lang-km', speechCode: 'km-KH' },
+        en: { code: 'en', flag: '🇬🇧', name: 'အင်္ဂလိပ် (English)', short: 'English', fontClass: 'lang-en', speechCode: 'en-US' }
+    };
 
-        // ==========================================
-        // MOBILE BROWSER / RESTRICTED VIEWER DETECTION
-        // ==========================================
-        const mobileViewerWarning = document.getElementById('mobileViewerWarning');
-        const dismissMobileWarnBtn = document.getElementById('dismissMobileWarnBtn');
-        const ua = navigator.userAgent || '';
-        const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-        const isInAppOrFileViewer = isMobileDevice && (
-            window.location.protocol === 'file:' ||
-            /FBAN|FBAV|Line|Telegram|Messenger|MicroMessenger|wv\)/i.test(ua)
-        );
+    function getLangMeta(code) {
+        return LANGUAGE_META[code] || LANGUAGE_META.en;
+    }
 
-        if (isInAppOrFileViewer && mobileViewerWarning) {
-            mobileViewerWarning.classList.remove('hidden');
+    // Unicode Script Range Auto-Detector (Thai, Myanmar, Khmer, English)
+    function detectLanguageScript(text) {
+        if (!text || !text.trim()) return null;
+        let thCount = 0, myCount = 0, kmCount = 0, enCount = 0;
+        for (let i = 0; i < text.length; i++) {
+            const cp = text.codePointAt(i);
+            if (cp >= 0x0E00 && cp <= 0x0E7F) thCount++;
+            else if (cp >= 0x1000 && cp <= 0x109F) myCount++;
+            else if (cp >= 0x1780 && cp <= 0x17FF) kmCount++;
+            else if ((cp >= 0x0041 && cp <= 0x005A) || (cp >= 0x0061 && cp <= 0x007A)) enCount++;
         }
-        if (dismissMobileWarnBtn) {
-            dismissMobileWarnBtn.addEventListener('click', () => {
-                mobileViewerWarning.classList.add('hidden');
-            });
+        const max = Math.max(thCount, myCount, kmCount, enCount);
+        if (max === 0) return 'en';
+        if (thCount === max) return 'th';
+        if (myCount === max) return 'my';
+        if (kmCount === max) return 'km';
+        return 'en';
+    }
+
+    // Comprehensive Offline Phrasebook (Greetings, Daily Life, Food, HR/Factory/Dormitory Interviews)
+    const OFFLINE_PHRASEBOOK = [
+        // Greetings & Politeness
+        { en: 'hello', th: 'สวัสดีครับ / สวัสดีค่ะ', my: 'မင်္ဂလာပါ', km: 'សួស្តី', pron: 'Sa-wat-dee khrap / kha' },
+        { en: 'hi', th: 'สวัสดี', my: 'မင်္ဂလာပါ', km: 'សួស្តី', pron: 'Sa-wat-dee' },
+        { en: 'thank you', th: 'ขอบคุณครับ / ขอบคุณค่ะ', my: 'ကျေးဇူးတင်ပါတယ်', km: 'អរគុណ', pron: 'Khob khun khrap / kha' },
+        { en: 'thanks', th: 'ขอบคุณ', my: 'ကျေးဇူးပါ', km: 'អរគុណ', pron: 'Khob khun' },
+        { en: 'sorry', th: 'ขอโทษครับ / ขอโทษค่ะ', my: 'တောင်းပန်ပါတယ်', km: 'សុំទោស', pron: 'Kho thot khrap / kha' },
+        { en: 'excuse me', th: 'ขอโทษนะครับ', my: 'ခွင့်ပြုပါ', km: 'សុំអនុញ្ញាត', pron: 'Kho thot na khrap' },
+        { en: 'yes', th: 'ใช่ / ครับ / ค่ะ', my: 'ဟုတ်ကဲ့', km: 'បាទ / ចាស', pron: 'Chai / Khrap / Kha' },
+        { en: 'no', th: 'ไม่ใช่ / ไม่', my: 'မဟုတ်ပါ', km: 'ទេ', pron: 'Mai chai / Mai' },
+        { en: 'ok', th: 'ตกลง / โอเค', my: 'ဟုတ်ပြီ / အဆင်ပြေပါတယ်', km: 'យល់ព្រម / អូខេ', pron: 'Tok long' },
+        { en: 'good morning', th: 'สวัสดีตอนเช้า', my: 'မင်္ဂလာနံနက်ခင်းပါ', km: 'អរុណសួស្តី', pron: 'Sa-wat-dee ton chao' },
+        { en: 'goodbye', th: 'ลาก่อน', my: 'သွားတော့မယ် / နှုတ်ဆက်ပါတယ်', km: 'លាហើយ', pron: 'La kon' },
+        { en: 'how are you', th: 'สบายดีไหม', my: 'နေကောင်းလား', km: 'តើអ្នកសុខសប្បាយជាទេ?', pron: 'Sa-bai dee mai' },
+        { en: 'i am fine', th: 'สบายดีครับ', my: 'နေကောင်းပါတယ်', km: 'ខ្ញុំសុខសប្បាយជាទេ', pron: 'Sa-bai dee khrap' },
+        { en: 'i do not understand', th: 'ไม่เข้าใจครับ', my: 'နားမလည်ပါ', km: 'ខ្ញុំមិនយល់ទេ', pron: 'Mai khao jai khrap' },
+        { en: 'please speak slowly', th: 'กรุณาพูดช้าๆ', my: 'ဖြည်းဖြည်းပြောပေးပါ', km: 'សូមនិយាយយឺតៗ', pron: 'Ka-ru-na phut cha cha' },
+        // Daily & Restaurant / Food
+        { en: 'how much', th: 'ราคาเท่าไหร่', my: 'ဘယ်လောက်လဲ', km: 'តម្លៃប៉ុន្មាន?', pron: 'Ra-kha thao-rai' },
+        { en: 'water', th: 'น้ำดื่ม', my: 'သောက်ရေ', km: 'ទឹកផឹក', pron: 'Nam duem' },
+        { en: 'food', th: 'อาหาร', my: 'အစားအသောက်', km: 'អាហារ', pron: 'A-han' },
+        { en: 'delicious', th: 'อร่อยมาก', my: 'အရမ်းအရသာရှိတယ်', km: 'ឆ្ងាញ់ណាស់', pron: 'A-roi mak' },
+        { en: 'not spicy', th: 'ไม่เผ็ด', my: 'အစပ်မထည့်ပါနဲ့', km: 'មិនហឹរ', pron: 'Mai phet' },
+        { en: 'check bill please', th: 'เก็บเงินด้วยครับ', my: 'ငွေရှင်းမယ်', km: 'គិតលុយផង', pron: 'Kep ngoen duai khrap' },
+        { en: 'where is the restroom', th: 'ห้องน้ำอยู่ที่ไหน', my: 'သန့်စင်ခန်း ဘယ်မှာလဲ', km: 'បន្ទប់ទឹកនៅឯណា?', pron: 'Hong nam yu thi nai' },
+        { en: 'help me', th: 'ช่วยด้วย', my: 'ကူညီပါဦး', km: 'ជួយផង', pron: 'Chuai duai' },
+        // HR / Factory / Dormitory / Interview
+        { en: 'what is your name', th: 'คุณชื่ออะไรครับ', my: 'နာမည် ဘယ်လိုခေါ်ပါသလဲ', km: 'តើអ្នកឈ្មោះអ្វី?', pron: 'Khun chue a-rai khrap' },
+        { en: 'how old are you', th: 'คุณอายุเท่าไหร่ครับ', my: 'အသက် ဘယ်လောက်ရှိပြီလဲ', km: 'តើអ្នកអាយុប៉ុន្មាន?', pron: 'Khun a-yu thao-rai khrap' },
+        { en: 'do you have work experience', th: 'คุณมีประสบการณ์ทำงานไหม', my: 'အလုပ်အတွေ့အကြုံ ရှိပါသလား', km: 'តើអ្នកមានបទពិសោធន៍ការងារទេ?', pron: 'Khun mee pra-sop-kan tham-ngan mai' },
+        { en: 'can you work overtime', th: 'ทำโอทีได้ไหมครับ', my: 'အချိန်ပို (OT) ဆင်းနိုင်ပါသလား', km: 'តើអ្នកអាចធ្វើការថែមម៉ោង (OT) បានទេ?', pron: 'Tham OT dai mai khrap' },
+        { en: 'when can you start working', th: 'เริ่มงานได้วันไหนครับ', my: 'ဘယ်နေ့ အလုပ်စဆင်းနိုင်မလဲ', km: 'តើអ្នកអាចចាប់ផ្តើមធ្វើការនៅថ្ងៃណា?', pron: 'Roem ngan dai wan nai khrap' },
+        { en: 'salary', th: 'เงินเดือน', my: 'လစာ', km: 'ប្រាក់ខែ', pron: 'Ngoen duean' },
+        { en: 'dormitory', th: 'หอพัก', my: 'အဆောင်', km: 'កន្លែងស្នាក់នៅ', pron: 'Ho phak' },
+        { en: 'passport', th: 'หนังสือเดินทาง / พาสปอร์ต', my: 'နိုင်ငံကူးလက်မှတ် (ပတ်စ်ပို့)', km: 'លិខិតឆ្លងដែន', pron: 'Nang-sue doen-thang' },
+        { en: 'work permit', th: 'ใบอนุญาตทำงาน', my: 'အလုပ်လုပ်ခွင့်လက်မှတ်', km: 'ប័ណ្ណអនុញ្ញាតការងារ', pron: 'Bai a-nu-yat tham-ngan' },
+        { en: 'factory', th: 'โรงงาน', my: 'စက်ရုံ', km: 'រោងចក្រ', pron: 'Rong ngan' },
+        { en: 'supervisor', th: 'หัวหน้างาน', my: 'ကြီးကြပ်ရေးမှူး', km: 'ប្រធានក្រុមការងារ', pron: 'Hua na ngan' }
+    ];
+
+    function lookupOfflineDictionary(text, srcLang) {
+        if (!text) return null;
+        const normalized = text.trim().toLowerCase().replace(/[?.!।៕]+$/g, '').trim();
+        for (const item of OFFLINE_PHRASEBOOK) {
+            const candidate = (item[srcLang] || '').toLowerCase().replace(/[?.!।៕]+$/g, '').trim();
+            if (candidate && (candidate === normalized || candidate.split('/')[0].trim() === normalized)) {
+                return item;
+            }
         }
+        return null;
+    }
 
-        // Global safety net so unhandled promise rejections never freeze mobile UI
-        window.addEventListener('unhandledrejection', (event) => {
-            event.preventDefault();
-            console.warn('Handled async fallback:', event.reason);
-        });
+    // 8 Common HR / Workplace Interview Preset Questions
+    const INTERVIEW_PRESETS = [
+        {
+            my: 'နာမည် ဘယ်လိုခေါ်ပါသလဲ၊ အသက် ဘယ်လောက်ရှိပြီလဲ?',
+            th: 'คุณชื่ออะไรครับ และอายุเท่าไหร่แล้วครับ?',
+            km: 'តើអ្នកឈ្មោះអ្វី ហើយអាយុប៉ុន្មានហើយ?',
+            en: 'What is your name and how old are you?'
+        },
+        {
+            my: 'အရင်က ဘယ်စက်ရုံ / ဘယ်အလုပ်မျိုး လုပ်ခဲ့ဖူးပါသလဲ?',
+            th: 'เมื่อก่อนเคยทำงานโรงงานหรือทำงานประเภทไหนมาก่อนครับ?',
+            km: 'ពីមុនតើអ្នកធ្លាប់ធ្វើការនៅរោងចក្រ ឬការងារប្រភេទណាខ្លះ?',
+            en: 'What kind of factory or job did you work at previously?'
+        },
+        {
+            my: 'အချိန်ပို (OT) နှင့် ညဆိုင်း ဆင်းနိုင်ပါသလား?',
+            th: 'สามารถทำโอที (OT) และเข้ากะดึกได้ไหมครับ?',
+            km: 'តើអ្នកអាចធ្វើការថែមម៉ោង (OT) និងវេនយប់បានទេ?',
+            en: 'Can you work overtime (OT) and night shifts?'
+        },
+        {
+            my: 'ဘယ်နေ့ အလုပ်စတင် ဆင်းနိုင်ပါမလဲ?',
+            th: 'สามารถเริ่มงานได้ตั้งแต่วันไหนครับ?',
+            km: 'តើអ្នកអាចចាប់ផ្តើមធ្វើការនៅថ្ងៃណា?',
+            en: 'When can you start working?'
+        },
+        {
+            my: 'ပတ်စ်ပို့ (Passport) နှင့် အလုပ်လုပ်ခွင့်လက်မှတ် အပြည့်အစုံ ရှိပါသလား?',
+            th: 'มีพาสปอร์ตและใบอนุญาตทำงานครบถ้วนไหมครับ?',
+            km: 'តើអ្នកមានលិខិតឆ្លងដែន និងប័ណ្ណអនុញ្ញាតការងារត្រឹមត្រូវទេ?',
+            en: 'Do you have a valid passport and work permit?'
+        },
+        {
+            my: 'အခြေခံလစာနှင့် အချိန်ပိုကြေးကို ၁၅ ရက်တစ်ကြိမ် ရှင်းပေးပါမည်',
+            th: 'เงินเดือนพื้นฐานและค่าโอทีจะจ่ายให้ทุกๆ 15 วันครับ',
+            km: 'ប្រាក់ខែគោល និងប្រាក់ថែមម៉ោងនឹងបើកជូនរៀងរាល់ ១៥ ថ្ងៃម្តង',
+            en: 'Basic salary and overtime pay are paid every 15 days.'
+        },
+        {
+            my: 'စက်ရုံအနီးတွင် အဆောင် (Dormitory) စီစဉ်ပေးထားပါသည်',
+            th: 'ทางบริษัทมีหอพักจัดเตรียมไว้ให้ใกล้โรงงานครับ',
+            km: 'ក្រុមហ៊ុនមានរៀបចំកន្លែងស្នាក់នៅជិតរោងចក្រជូន',
+            en: 'The company provides dormitory accommodation near the factory.'
+        },
+        {
+            my: 'ကျန်းမာရေး ကောင်းမွန်ပါသလား၊ မေးစရာရှိပါသလား?',
+            th: 'สุขภาพร่างกายแข็งแรงดีไหมครับ มีคำถามอะไรเพิ่มเติมไหม?',
+            km: 'តើសុខភាពរបស់អ្នកល្អជាទេ? តើមានសំណួរអ្វីបន្ថែមទេ?',
+            en: 'Are you in good health, and do you have any questions?'
+        }
+    ];
 
-        // ==========================================
-        // STATE & CONFIGURATION (4 LANGUAGES: TH, MY, KM, EN)
-        // ==========================================
-        const STORAGE_KEY = 'th_my_km_en_translator_records_v3';
+    // =========================================================================
+    // 2. BULLETPROOF DOM INITIALIZATION & CORE APPLICATION LOGIC
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        const STORAGE_KEY = 'th_my_km_en_translator_records_v4';
         const ALL_LANGUAGES = ['th', 'my', 'km', 'en'];
-        let selectedSourceLang = 'auto'; // 'auto' | 'th' | 'my' | 'km' | 'en'
+
+        let selectedSourceLang = 'auto';
         let currentImageBase64 = null;
         let currentTranslationRecord = null;
-        let drawerFilter = 'saved'; // 'saved' | 'all'
+        let drawerFilter = 'saved';
         let lastRunWasImageOCR = false;
         let autoTranslateDebounceTimer = null;
         let lastAutoTranslatedQuery = '';
         let memoryFallbackRecords = [];
-        // Load saved records from localStorage
-        let records = loadRecords();
+        let activeAudioElement = null;
 
+        // DOM References
+        const modeTextBtn = document.getElementById('modeTextBtn');
+        const modeInterviewBtn = document.getElementById('modeInterviewBtn');
+        const textTranslatorView = document.getElementById('textTranslatorView');
+        const interviewModeView = document.getElementById('interviewModeView');
+
+        const sourceLangTabs = document.querySelectorAll('.lang-tab');
+        const sourceText = document.getElementById('sourceText');
+        const detectedLangBadge = document.getElementById('detectedLangBadge');
+        const autoTypingStatus = document.getElementById('autoTypingStatus');
+        const clearInputBtn = document.getElementById('clearInputBtn');
+        const pasteBtn = document.getElementById('pasteBtn');
+        const charCount = document.getElementById('charCount');
+        const translateBtn = document.getElementById('translateBtn');
+        const quickVoiceInputBtn = document.getElementById('quickVoiceInputBtn');
+        const quickVoiceBtnLabel = document.getElementById('quickVoiceBtnLabel');
+        const speakSourceBtn = document.getElementById('speakSourceBtn');
+        const connectionStatusBadge = document.getElementById('connectionStatusBadge');
+
+        const inputCard = document.getElementById('inputCard');
+        const imageFileInput = document.getElementById('imageFileInput');
+        const uploadImageBtn = document.getElementById('uploadImageBtn');
+        const imagePreviewWrapper = document.getElementById('imagePreviewWrapper');
+        const imagePreview = document.getElementById('imagePreview');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+        const ocrStatusOverlay = document.getElementById('ocrStatusOverlay');
+        const ocrProgressContainer = document.getElementById('ocrProgressContainer');
+        const ocrProgressLabel = document.getElementById('ocrProgressLabel');
+        const ocrProgressPercent = document.getElementById('ocrProgressPercent');
+        const ocrProgressBar = document.getElementById('ocrProgressBar');
+
+        const resultsSection = document.getElementById('resultsSection');
+        const resultSourceTag = document.getElementById('resultSourceTag');
+        const resultStatusText = document.getElementById('resultStatusText');
+        const bookmarkCurrentBtn = document.getElementById('bookmarkCurrentBtn');
+        const bookmarkStarIcon = document.getElementById('bookmarkStarIcon');
+        const bookmarkBtnLabel = document.getElementById('bookmarkBtnLabel');
+
+        const extractedTextCard = document.getElementById('extractedTextCard');
+        const extractedCardTitle = document.getElementById('extractedCardTitle');
+        const extractedTextContent = document.getElementById('extractedTextContent');
+        const copyExtractedBtn = document.getElementById('copyExtractedBtn');
+
+        const targetCards = [
+            {
+                flag: document.getElementById('target1Flag'),
+                title: document.getElementById('target1Title'),
+                text: document.getElementById('target1Text'),
+                pron: document.getElementById('target1Pronunciation'),
+                speakBtn: document.getElementById('speakTarget1Btn'),
+                copyBtn: document.getElementById('copyTarget1Btn')
+            },
+            {
+                flag: document.getElementById('target2Flag'),
+                title: document.getElementById('target2Title'),
+                text: document.getElementById('target2Text'),
+                pron: document.getElementById('target2Pronunciation'),
+                speakBtn: document.getElementById('speakTarget2Btn'),
+                copyBtn: document.getElementById('copyTarget2Btn')
+            },
+            {
+                flag: document.getElementById('target3Flag'),
+                title: document.getElementById('target3Title'),
+                text: document.getElementById('target3Text'),
+                pron: document.getElementById('target3Pronunciation'),
+                speakBtn: document.getElementById('speakTarget3Btn'),
+                copyBtn: document.getElementById('copyTarget3Btn')
+            }
+        ];
+
+        const openHistoryBtn = document.getElementById('openHistoryBtn');
+        const viewAllHistoryLink = document.getElementById('viewAllHistoryLink');
+        const savedBadgeCount = document.getElementById('savedBadgeCount');
+        const historyDrawerBackdrop = document.getElementById('historyDrawerBackdrop');
+        const historyDrawer = document.getElementById('historyDrawer');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const tabSavedOnly = document.getElementById('tabSavedOnly');
+        const tabAllHistory = document.getElementById('tabAllHistory');
+        const savedCountLabel = document.getElementById('savedCountLabel');
+        const historyCountLabel = document.getElementById('historyCountLabel');
+        const drawerSearchInput = document.getElementById('drawerSearchInput');
+        const drawerListContainer = document.getElementById('drawerListContainer');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        const exportCsvBtn = document.getElementById('exportCsvBtn');
+        const recentQuickList = document.getElementById('recentQuickList');
+
+        // =====================================================================
+        // UTILITY FUNCTIONS: TOAST, CLIPBOARD, SPEECH + GOOGLE TTS FALLBACK
+        // =====================================================================
+        function showToast(message, type = 'info') {
+            try {
+                const container = document.getElementById('toastContainer');
+                if (!container) return;
+                const toast = document.createElement('div');
+                const bg = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
+                toast.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium lang-my transition-all duration-200 opacity-0 translate-y-2`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                requestAnimationFrame(() => {
+                    toast.classList.remove('opacity-0', 'translate-y-2');
+                });
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 250);
+                }, 2600);
+            } catch (e) {}
+        }
+
+        function copyTextToClipboard(text) {
+            if (!text) return;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast('စာသားကို ကူးယူပြီးပါပြီ (Copied)');
+                    }).catch(() => fallbackCopy(text));
+                } else {
+                    fallbackCopy(text);
+                }
+            } catch (e) {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('စာသားကို ကူးယူပြီးပါပြီ (Copied)');
+            } catch (e) {
+                showToast('ကူးယူ၍ မရပါ', 'error');
+            }
+        }
+
+        // Speech Synthesis with Google Translate TTS Audio Fallback (for Myanmar / Khmer / Thai on mobile)
+        function speakText(text, langCode, btnElement = null) {
+            if (!text || !text.trim()) return;
+            const cleanText = text.trim().slice(0, 200);
+
+            // Stop any ongoing audio
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                if (activeAudioElement) {
+                    activeAudioElement.pause();
+                    activeAudioElement = null;
+                }
+            } catch (e) {}
+
+            if (btnElement) btnElement.classList.add('text-blue-600', 'bg-blue-50');
+            const resetBtn = () => {
+                if (btnElement) btnElement.classList.remove('text-blue-600', 'bg-blue-50');
+            };
+
+            const meta = getLangMeta(langCode);
+            const voices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
+            const hasNativeVoice = voices.some(v => v.lang && v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
+
+            // Use Google TTS audio stream for Myanmar/Khmer or when device lacks native voice
+            if (!hasNativeVoice || langCode === 'my' || langCode === 'km') {
+                playGoogleTTSFallback(cleanText, langCode, resetBtn);
+                return;
+            }
+
+            try {
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = meta.speechCode;
+                utterance.rate = 0.92;
+                utterance.onend = resetBtn;
+                utterance.onerror = () => playGoogleTTSFallback(cleanText, langCode, resetBtn);
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                playGoogleTTSFallback(cleanText, langCode, resetBtn);
+            }
+        }
+
+        function playGoogleTTSFallback(text, langCode, onDone) {
+            try {
+                const ttsUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(langCode)}&q=${encodeURIComponent(text)}`;
+                const audio = new Audio(ttsUrl);
+                activeAudioElement = audio;
+                audio.onended = () => { if (onDone) onDone(); };
+                audio.onerror = () => {
+                    if (onDone) onDone();
+                    showToast('ဤစက်တွင် အသံထွက်ဖတ်စနစ် မပံ့ပိုးပါ');
+                };
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        if (onDone) onDone();
+                    });
+                }
+            } catch (e) {
+                if (onDone) onDone();
+            }
+        }
+
+        function updateConnectionBadge(state) {
+            if (!connectionStatusBadge) return;
+            if (state === 'offline') {
+                connectionStatusBadge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
+                connectionStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span class="lang-my">Offline အဘိဓာန်</span>`;
+            } else {
+                connectionStatusBadge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+                connectionStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span class="lang-my">အသင့်ဖြစ်ပါပြီ</span>`;
+            }
+        }
+
+        // =====================================================================
+        // 3. LOCAL STORAGE MANAGEMENT
+        // =====================================================================
+        function loadRecords() {
+            try {
+                const raw = window.localStorage ? localStorage.getItem(STORAGE_KEY) : null;
+                return raw ? JSON.parse(raw) : [...memoryFallbackRecords];
+            } catch (e) {
+                return [...memoryFallbackRecords];
+            }
+        }
+
+        function saveRecords() {
+            try {
+                if (records.length > 150) {
+                    const saved = records.filter(r => r.isSaved);
+                    const unsaved = records.filter(r => !r.isSaved).slice(0, Math.max(20, 150 - saved.length));
+                    records = [...saved, ...unsaved].sort((a, b) => b.timestamp - a.timestamp);
+                }
+                memoryFallbackRecords = [...records];
+                if (window.localStorage) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                }
+            } catch (e) {
+                memoryFallbackRecords = [...records];
+            }
+            updateBadgesAndLists();
+        }
+
+        let records = loadRecords();
         if (records.length === 0) {
             records = [
                 {
@@ -674,126 +1049,6 @@
             saveRecords();
         }
 
-        // ==========================================
-        // DOM ELEMENTS
-        // ==========================================
-        const modeTextBtn = document.getElementById('modeTextBtn');
-        const modeInterviewBtn = document.getElementById('modeInterviewBtn');
-        const textTranslatorView = document.getElementById('textTranslatorView');
-        const interviewModeView = document.getElementById('interviewModeView');
-
-        const sourceLangTabs = document.querySelectorAll('.lang-tab');
-        const sourceText = document.getElementById('sourceText');
-        const detectedLangBadge = document.getElementById('detectedLangBadge');
-        const autoTypingStatus = document.getElementById('autoTypingStatus');
-        const clearInputBtn = document.getElementById('clearInputBtn');
-        const pasteBtn = document.getElementById('pasteBtn');
-        const charCount = document.getElementById('charCount');
-        const translateBtn = document.getElementById('translateBtn');
-        const quickVoiceInputBtn = document.getElementById('quickVoiceInputBtn');
-        const quickVoiceBtnLabel = document.getElementById('quickVoiceBtnLabel');
-        const speakSourceBtn = document.getElementById('speakSourceBtn');
-        const connectionStatusBadge = document.getElementById('connectionStatusBadge');
-
-        // Image & OCR elements
-        const inputCard = document.getElementById('inputCard');
-        const imageFileInput = document.getElementById('imageFileInput');
-        const uploadImageBtn = document.getElementById('uploadImageBtn');
-        const imagePreviewWrapper = document.getElementById('imagePreviewWrapper');
-        const imagePreview = document.getElementById('imagePreview');
-        const removeImageBtn = document.getElementById('removeImageBtn');
-        const ocrStatusOverlay = document.getElementById('ocrStatusOverlay');
-        const ocrProgressContainer = document.getElementById('ocrProgressContainer');
-        const ocrProgressLabel = document.getElementById('ocrProgressLabel');
-        const ocrProgressPercent = document.getElementById('ocrProgressPercent');
-        const ocrProgressBar = document.getElementById('ocrProgressBar');
-
-        // Results elements (3 Target Cards)
-        const resultsSection = document.getElementById('resultsSection');
-        const resultSourceTag = document.getElementById('resultSourceTag');
-        const resultStatusText = document.getElementById('resultStatusText');
-        const bookmarkCurrentBtn = document.getElementById('bookmarkCurrentBtn');
-        const bookmarkStarIcon = document.getElementById('bookmarkStarIcon');
-        const bookmarkBtnLabel = document.getElementById('bookmarkBtnLabel');
-
-        const extractedTextCard = document.getElementById('extractedTextCard');
-        const extractedCardTitle = document.getElementById('extractedCardTitle');
-        const extractedTextContent = document.getElementById('extractedTextContent');
-        const copyExtractedBtn = document.getElementById('copyExtractedBtn');
-
-        const targetCards = [
-            {
-                flag: document.getElementById('target1Flag'),
-                title: document.getElementById('target1Title'),
-                text: document.getElementById('target1Text'),
-                pron: document.getElementById('target1Pronunciation'),
-                speakBtn: document.getElementById('speakTarget1Btn'),
-                copyBtn: document.getElementById('copyTarget1Btn')
-            },
-            {
-                flag: document.getElementById('target2Flag'),
-                title: document.getElementById('target2Title'),
-                text: document.getElementById('target2Text'),
-                pron: document.getElementById('target2Pronunciation'),
-                speakBtn: document.getElementById('speakTarget2Btn'),
-                copyBtn: document.getElementById('copyTarget2Btn')
-            },
-            {
-                flag: document.getElementById('target3Flag'),
-                title: document.getElementById('target3Title'),
-                text: document.getElementById('target3Text'),
-                pron: document.getElementById('target3Pronunciation'),
-                speakBtn: document.getElementById('speakTarget3Btn'),
-                copyBtn: document.getElementById('copyTarget3Btn')
-            }
-        ];
-
-        // Drawer & History elements
-        const openHistoryBtn = document.getElementById('openHistoryBtn');
-        const viewAllHistoryLink = document.getElementById('viewAllHistoryLink');
-        const savedBadgeCount = document.getElementById('savedBadgeCount');
-        const historyDrawerBackdrop = document.getElementById('historyDrawerBackdrop');
-        const historyDrawer = document.getElementById('historyDrawer');
-        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
-        const tabSavedOnly = document.getElementById('tabSavedOnly');
-        const tabAllHistory = document.getElementById('tabAllHistory');
-        const savedCountLabel = document.getElementById('savedCountLabel');
-        const historyCountLabel = document.getElementById('historyCountLabel');
-        const drawerSearchInput = document.getElementById('drawerSearchInput');
-        const drawerListContainer = document.getElementById('drawerListContainer');
-        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-        const exportCsvBtn = document.getElementById('exportCsvBtn');
-        const recentQuickList = document.getElementById('recentQuickList');
-
-        // ==========================================
-        // LOCAL STORAGE MANAGEMENT (WITH SAFE IN-MEMORY FALLBACK)
-        // ==========================================
-        function loadRecords() {
-            try {
-                const raw = window.localStorage ? localStorage.getItem(STORAGE_KEY) : null;
-                return raw ? JSON.parse(raw) : [...memoryFallbackRecords];
-            } catch (e) {
-                return [...memoryFallbackRecords];
-            }
-        }
-
-        function saveRecords() {
-            try {
-                if (records.length > 150) {
-                    const saved = records.filter(r => r.isSaved);
-                    const unsaved = records.filter(r => !r.isSaved).slice(0, Math.max(20, 150 - saved.length));
-                    records = [...saved, ...unsaved].sort((a, b) => b.timestamp - a.timestamp);
-                }
-                memoryFallbackRecords = [...records];
-                if (window.localStorage) {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-                }
-            } catch (e) {
-                memoryFallbackRecords = [...records];
-            }
-            updateBadgesAndLists();
-        }
-
         function updateBadgesAndLists() {
             const savedCount = records.filter(r => r.isSaved).length;
             savedCountLabel.textContent = savedCount;
@@ -810,9 +1065,98 @@
             renderDrawerList();
         }
 
-        // ==========================================
-        // INPUT & INSTANT REAL-TIME AUTO-TRANSLATION
-        // ==========================================
+        // =====================================================================
+        // 4. MODE SWITCHER (TAB 1 VS TAB 2)
+        // =====================================================================
+        modeTextBtn.addEventListener('click', () => {
+            textTranslatorView.classList.remove('hidden');
+            interviewModeView.classList.add('hidden');
+            modeTextBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-600 shadow-xs transition-all lang-my';
+            modeInterviewBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my';
+        });
+
+        modeInterviewBtn.addEventListener('click', () => {
+            textTranslatorView.classList.add('hidden');
+            interviewModeView.classList.remove('hidden');
+            modeInterviewBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-600 shadow-xs transition-all lang-my';
+            modeTextBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my';
+        });
+
+        // =====================================================================
+        // 5. INPUT LISTENERS & REAL-TIME AUTO-TRANSLATION (ATTACHED FIRST)
+        // =====================================================================
+        function updateInputStatusUI() {
+            try {
+                const val = sourceText.value || '';
+                charCount.textContent = `${val.length} / 3000`;
+
+                if (val.trim().length > 0 || currentImageBase64) {
+                    clearInputBtn.classList.remove('hidden');
+                } else {
+                    clearInputBtn.classList.add('hidden');
+                }
+
+                if (val.trim().length > 0) {
+                    speakSourceBtn.classList.remove('hidden');
+                } else {
+                    speakSourceBtn.classList.add('hidden');
+                }
+
+                const effectiveLang = selectedSourceLang === 'auto' ? detectLanguageScript(val) : selectedSourceLang;
+                if (currentImageBase64 && val.trim().length === 0) {
+                    detectedLangBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="lang-my">ပုံထည့်သွင်းထားပါသည် (Image Ready)</span>`;
+                } else if (effectiveLang && val.trim().length > 0) {
+                    const meta = getLangMeta(effectiveLang);
+                    detectedLangBadge.innerHTML = `<span>${meta.flag}</span><span class="lang-my">${selectedSourceLang === 'auto' ? 'အလိုအလျောက် သိရှိမှု - ' : ''}${meta.name}</span>`;
+                } else {
+                    detectedLangBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500"></span><span class="lang-my">စာရိုက်ထည့်ပါ (အလိုအလျောက် ဘာသာပြန်ပါမည်)</span>`;
+                }
+            } catch (e) {
+                console.warn('UI status update error:', e);
+            }
+        }
+
+        function handleInputChanged() {
+            try {
+                if (sourceText.value.length > 3000) {
+                    sourceText.value = sourceText.value.slice(0, 3000);
+                }
+                updateInputStatusUI();
+
+                clearTimeout(autoTranslateDebounceTimer);
+                const trimmed = sourceText.value.trim();
+
+                if (!trimmed) {
+                    autoTypingStatus.classList.add('hidden');
+                    lastAutoTranslatedQuery = '';
+                    return;
+                }
+
+                autoTypingStatus.classList.remove('hidden');
+                autoTranslateDebounceTimer = setTimeout(() => {
+                    if (trimmed !== lastAutoTranslatedQuery) {
+                        performTranslation(false, true);
+                    } else {
+                        autoTypingStatus.classList.add('hidden');
+                    }
+                }, 450);
+            } catch (e) {
+                console.warn('Input handler error:', e);
+            }
+        }
+
+        // Attach 'input', 'keyup', and 'paste' immediately so typing NEVER hangs
+        sourceText.addEventListener('input', handleInputChanged);
+        sourceText.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                clearTimeout(autoTranslateDebounceTimer);
+                performTranslation(false, false);
+            }
+        });
+        sourceText.addEventListener('paste', () => {
+            setTimeout(handleInputChanged, 10);
+        });
+
         sourceLangTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 sourceLangTabs.forEach(t => {
@@ -830,59 +1174,6 @@
             });
         });
 
-        function updateInputStatusUI() {
-            const val = sourceText.value;
-            charCount.textContent = `${val.length} / 3000`;
-
-            if (val.trim().length > 0 || currentImageBase64) {
-                clearInputBtn.classList.remove('hidden');
-            } else {
-                clearInputBtn.classList.add('hidden');
-            }
-
-            if (val.trim().length > 0) {
-                speakSourceBtn.classList.remove('hidden');
-            } else {
-                speakSourceBtn.classList.add('hidden');
-            }
-
-            const effectiveLang = selectedSourceLang === 'auto' ? detectLanguageScript(val) : selectedSourceLang;
-            if (currentImageBase64 && val.trim().length === 0) {
-                detectedLangBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="lang-my">ပုံထည့်သွင်းထားပါသည် (Image Ready)</span>`;
-            } else if (effectiveLang && val.trim().length > 0) {
-                const meta = getLangMeta(effectiveLang);
-                detectedLangBadge.innerHTML = `<span>${meta.flag}</span><span class="lang-my">${selectedSourceLang === 'auto' ? 'အလိုအလျောက် သိရှိမှု - ' : ''}${meta.name}</span>`;
-            } else {
-                detectedLangBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500"></span><span class="lang-my">စာရိုက်ထည့်ပါ (အလိုအလျောက် ဘာသာပြန်ပါမည်)</span>`;
-            }
-        }
-
-        // Instant Auto-Translate on typing (500ms debounce, no need to click button!)
-        sourceText.addEventListener('input', () => {
-            if (sourceText.value.length > 3000) {
-                sourceText.value = sourceText.value.slice(0, 3000);
-            }
-            updateInputStatusUI();
-
-            clearTimeout(autoTranslateDebounceTimer);
-            const trimmed = sourceText.value.trim();
-
-            if (!trimmed) {
-                autoTypingStatus.classList.add('hidden');
-                lastAutoTranslatedQuery = '';
-                return;
-            }
-
-            autoTypingStatus.classList.remove('hidden');
-            autoTranslateDebounceTimer = setTimeout(() => {
-                if (trimmed !== lastAutoTranslatedQuery) {
-                    performTranslation(false, true);
-                } else {
-                    autoTypingStatus.classList.add('hidden');
-                }
-            }, 500);
-        });
-
         clearInputBtn.addEventListener('click', () => {
             clearTimeout(autoTranslateDebounceTimer);
             sourceText.value = '';
@@ -897,12 +1188,17 @@
 
         pasteBtn.addEventListener('click', async () => {
             try {
-                const text = await navigator.clipboard.readText();
-                if (text) {
-                    sourceText.value = text;
-                    updateInputStatusUI();
-                    performTranslation(false, true);
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        sourceText.value = text;
+                        updateInputStatusUI();
+                        performTranslation(false, true);
+                        return;
+                    }
                 }
+                sourceText.focus();
+                showToast('စာရိုက်ကွက်ထဲတွင် ဖိနှိပ်၍ Paste ချပါ');
             } catch (err) {
                 sourceText.focus();
                 showToast('စာရိုက်ကွက်ထဲတွင် ဖိနှိပ်၍ Paste ချပါ');
@@ -916,7 +1212,7 @@
             speakText(val, lang, speakSourceBtn);
         });
 
-        // Mobile-Friendly Main Screen Voice Input Button
+        // Voice Input Button on Main Screen
         let mainVoiceRec = null;
         let isMainVoiceListening = false;
 
@@ -943,7 +1239,7 @@
                 mainVoiceRec.onstart = () => {
                     isMainVoiceListening = true;
                     quickVoiceInputBtn.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-200');
-                    quickVoiceInputBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600', 'animate-pulse');
+                    quickVoiceInputBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
                     quickVoiceBtnLabel.textContent = 'နားထောင်နေသည်...';
                 };
 
@@ -979,6 +1275,64 @@
             }
         });
 
+        // =====================================================================
+        // 6. IMAGE UPLOAD, PASTE & LAZY-LOADED TESSERACT OCR
+        // =====================================================================
+        uploadImageBtn.addEventListener('click', () => {
+            imageFileInput.click();
+        });
+
+        imageFileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (file) processImageFile(file);
+            imageFileInput.value = '';
+        });
+
+        removeImageBtn.addEventListener('click', () => {
+            clearImageAttachment();
+            updateInputStatusUI();
+        });
+
+        function clearImageAttachment() {
+            currentImageBase64 = null;
+            lastRunWasImageOCR = false;
+            imagePreview.src = '';
+            imagePreviewWrapper.classList.add('hidden');
+            ocrProgressContainer.classList.add('hidden');
+        }
+
+        function processImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('ပုံဖိုင် (Image) ကိုသာ ရွေးချယ်ပေးပါ', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImageBase64 = ev.target.result;
+                imagePreview.src = currentImageBase64;
+                imagePreviewWrapper.classList.remove('hidden');
+                updateInputStatusUI();
+                extractTextFromImageAndTranslate();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Global image paste support (Ctrl+V screenshot)
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData?.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    const file = item.getAsFile();
+                    if (file) {
+                        modeTextBtn.click();
+                        processImageFile(file);
+                    }
+                    break;
+                }
+            }
+        });
+
         inputCard.addEventListener('dragover', (e) => {
             e.preventDefault();
             inputCard.classList.add('ring-4', 'ring-blue-400/40', 'border-blue-500');
@@ -993,33 +1347,19 @@
             if (file) processImageFile(file);
         });
 
-        // ==========================================
-        // ON-DEMAND LAZY-LOADED CLIENT-SIDE IMAGE OCR (NEVER BLOCKS MOBILE STARTUP)
-        // ==========================================
         let tesseractLoadPromise = null;
-
         function ensureTesseractLoaded() {
-            if (typeof window.Tesseract !== 'undefined') {
-                return Promise.resolve(window.Tesseract);
-            }
-            if (tesseractLoadPromise) {
-                return tesseractLoadPromise;
-            }
+            if (typeof window.Tesseract !== 'undefined') return Promise.resolve(window.Tesseract);
+            if (tesseractLoadPromise) return tesseractLoadPromise;
             tesseractLoadPromise = new Promise((resolve, reject) => {
                 const script = document.createElement('script');
                 script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
                 script.async = true;
-                const timeout = setTimeout(() => {
-                    reject(new Error('OCR script load timeout'));
-                }, 12000);
-
+                const timeout = setTimeout(() => reject(new Error('OCR script load timeout')), 12000);
                 script.onload = () => {
                     clearTimeout(timeout);
-                    if (typeof window.Tesseract !== 'undefined') {
-                        resolve(window.Tesseract);
-                    } else {
-                        reject(new Error('Tesseract unavailable'));
-                    }
+                    if (typeof window.Tesseract !== 'undefined') resolve(window.Tesseract);
+                    else reject(new Error('Tesseract unavailable'));
                 };
                 script.onerror = () => {
                     clearTimeout(timeout);
@@ -1033,7 +1373,6 @@
 
         async function extractTextFromImageAndTranslate() {
             if (!currentImageBase64) return;
-
             ocrProgressContainer.classList.remove('hidden');
             ocrProgressBar.style.width = '8%';
             ocrProgressPercent.textContent = '8%';
@@ -1049,8 +1388,8 @@
                 return;
             }
 
-            ocrProgressBar.style.width = '15%';
-            ocrProgressPercent.textContent = '15%';
+            ocrProgressBar.style.width = '18%';
+            ocrProgressPercent.textContent = '18%';
             ocrProgressLabel.textContent = 'ပုံထဲမှ စာသားများကို ဖတ်ယူနေပါသည်...';
             ocrStatusOverlay.textContent = 'စာသားဖတ်ယူနေသည်...';
 
@@ -1059,29 +1398,22 @@
                     : selectedSourceLang === 'my' ? 'mya+eng'
                     : selectedSourceLang === 'km' ? 'khm+eng'
                     : selectedSourceLang === 'en' ? 'eng'
-                    : 'tha+eng+khm+mya';
+                    : 'tha+mya+khm+eng';
 
                 const ocrPromise = window.Tesseract.recognize(currentImageBase64, ocrLangs, {
                     logger: (m) => {
                         if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                            const pct = Math.max(18, Math.round(m.progress * 100));
+                            const pct = Math.max(20, Math.round(m.progress * 100));
                             ocrProgressBar.style.width = `${pct}%`;
                             ocrProgressPercent.textContent = `${pct}%`;
                         }
                     }
                 });
 
-                // Prevent mobile freeze if OCR takes too long on low-memory phones
-                const timeoutPromise = new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error('OCR timeout')), 25000)
-                );
-
+                const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('OCR timeout')), 25000));
                 const result = await Promise.race([ocrPromise, timeoutPromise]);
 
-                const cleanedText = (result?.data?.text || '')
-                    .replace(/\n{3,}/g, '\n\n')
-                    .trim();
-
+                const cleanedText = (result?.data?.text || '').replace(/\n{3,}/g, '\n\n').trim();
                 ocrProgressBar.style.width = '100%';
                 ocrProgressPercent.textContent = '100%';
 
@@ -1097,21 +1429,19 @@
                 ocrStatusOverlay.textContent = 'စာသားဖတ်ယူပြီးပါပြီ ✓';
                 updateInputStatusUI();
                 setTimeout(() => ocrProgressContainer.classList.add('hidden'), 1000);
-
                 await performTranslation(true, false);
-
             } catch (err) {
                 console.error('OCR Error:', err);
                 ocrStatusOverlay.textContent = 'စာသားဖတ်ယူမှု မအောင်မြင်ပါ';
-                showToast('ဖုန်းတွင် ပုံဖတ်ယူချိန် ကြာမြင့်နေပါသဖြင့် စာသားရိုက်ထည့်ပေးပါ', 'error');
+                showToast('ပုံဖတ်ယူချိန် ကြာမြင့်နေပါသဖြင့် စာသားရိုက်ထည့်ပေးပါ', 'error');
                 ocrProgressContainer.classList.add('hidden');
             }
         }
 
-        // ==========================================
-        // MULTI-PROVIDER CLIENT-SIDE 4-LANGUAGE TRANSLATION ENGINE (4s MOBILE TIMEOUT)
-        // ==========================================
-        async function fetchWithTimeout(url, timeoutMs = 4200) {
+        // =====================================================================
+        // 7. MULTI-TIER CORS-SAFE 4-LANGUAGE TRANSLATION ENGINE (3.5s TIMEOUT)
+        // =====================================================================
+        async function fetchWithTimeout(url, timeoutMs = 3500) {
             const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
             const timer = setTimeout(() => {
                 if (controller) controller.abort();
@@ -1129,15 +1459,57 @@
 
         async function translateViaGoogleGTX(text, srcLang, targetLang) {
             const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(srcLang)}&tl=${encodeURIComponent(targetLang)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
-            const data = await fetchWithTimeout(url, 4200);
+            const data = await fetchWithTimeout(url, 3500);
+            if (!Array.isArray(data) || !Array.isArray(data[0])) {
+                throw new Error('Unexpected GTX format');
+            }
+            let translatedText = '';
+            let targetPron = '';
+            let sourcePron = '';
+
+            for (const segment of data[0]) {
+                if (Array.isArray(segment)) {
+                    if (segment[0]) translatedText += segment[0];
+                    if (segment[2]) targetPron += segment[2];
+                    if (segment[3]) sourcePron += segment[3];
+                }
+            }
+            if (!translatedText.trim()) throw new Error('Empty GTX translation');
+            return {
+                text: translatedText.trim(),
+                targetPron: targetPron.trim(),
+                sourcePron: sourcePron.trim()
+            };
+        }
+
+        async function translateViaMyMemory(text, srcLang, targetLang) {
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(srcLang)}|${encodeURIComponent(targetLang)}`;
+            const data = await fetchWithTimeout(url, 3500);
+            const translated = data?.responseData?.translatedText;
+            if (!translated || translated.includes('INVALID LANGUAGE PAIR')) {
+                throw new Error('MyMemory failed');
+            }
+            return {
+                text: translated.trim(),
+                targetPron: '',
+                sourcePron: ''
+            };
+        }
+
+        async function translatePairWithFailover(text, srcLang, targetLang) {
+            // 1. Primary: Google GTX (3.5s timeout)
+            try {
+                const res = await translateViaGoogleGTX(text, srcLang, targetLang);
                 updateConnectionBadge('online');
                 return res;
             } catch (e1) {
+                // 2. Fallback 1: MyMemory (3.5s timeout)
                 try {
                     const res2 = await translateViaMyMemory(text, srcLang, targetLang);
                     updateConnectionBadge('online');
                     return res2;
                 } catch (e2) {
+                    // 3. Fallback 2: Built-in Offline Phrasebook
                     const offlineMatch = lookupOfflineDictionary(text, srcLang);
                     if (offlineMatch && offlineMatch[targetLang]) {
                         updateConnectionBadge('offline');
@@ -1147,15 +1519,14 @@
                             sourcePron: srcLang === 'th' ? offlineMatch.pron : ''
                         };
                     }
-                    throw new Error('All translation providers failed');
+                    throw new Error('Translation unreachable');
                 }
             }
         }
 
-        // Translate text into all 4 languages and return structured object
         async function translateToAllFourLanguages(textInput, forcedSourceLang = 'auto') {
             const effectiveSource = forcedSourceLang === 'auto'
-                ? (detectLanguageScript(textInput) || 'th')
+                ? (detectLanguageScript(textInput) || 'en')
                 : forcedSourceLang;
 
             const targetLangs = ALL_LANGUAGES.filter(l => l !== effectiveSource);
@@ -1169,21 +1540,24 @@
 
             translations[effectiveSource] = textInput;
             targetLangs.forEach((tLang, idx) => {
-        async function translateViaMyMemory(text, srcLang, targetLang) {
-            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(srcLang)}|${encodeURIComponent(targetLang)}`;
-            const data = await fetchWithTimeout(url, 4200);
-            const translated = data?.responseData?.translatedText;
-            if (!translated || translated.includes('INVALID LANGUAGE PAIR')) {
-                throw new Error('MyMemory failed');
-            }
+                translations[tLang] = results[idx].text;
+                if (results[idx].targetPron) pronunciations[tLang] = results[idx].targetPron;
+                if (results[idx].sourcePron && !pronunciations[effectiveSource]) {
+                    pronunciations[effectiveSource] = results[idx].sourcePron;
+                }
+            });
+
             return {
-                text: translated.trim(),
-                targetPron: '',
-                sourcePron: ''
+                sourceLang: effectiveSource,
+                translations,
+                pronunciations
             };
         }
 
-        translateBtn.addEventListener('click', () => performTranslation(false, false));
+        translateBtn.addEventListener('click', () => {
+            clearTimeout(autoTranslateDebounceTimer);
+            performTranslation(false, false);
+        });
 
         async function performTranslation(fromOCR = false, isAutoSilent = false) {
             const textInput = sourceText.value.trim();
@@ -1209,7 +1583,6 @@
             try {
                 const result = await translateToAllFourLanguages(textInput, selectedSourceLang);
 
-                // Ensure user hasn't typed something completely new while waiting
                 if (sourceText.value.trim() !== textInput && isAutoSilent) {
                     return;
                 }
@@ -1229,7 +1602,6 @@
                     isImage: Boolean(fromOCR || (currentImageBase64 && lastRunWasImageOCR))
                 };
 
-                // Update or insert into history cleanly (avoid flooding history on partial typing)
                 const existingIndex = records.findIndex(r =>
                     r.th.trim() === newRecord.th.trim() &&
                     r.my.trim() === newRecord.my.trim() &&
@@ -1241,7 +1613,6 @@
                     newRecord.id = records[existingIndex].id;
                     records.splice(existingIndex, 1);
                 } else if (isAutoSilent && records.length > 0 && (Date.now() - records[0].timestamp < 4000) && !records[0].isSaved && records[0].sourceLang === newRecord.sourceLang) {
-                    // Replace rapid intermediate auto-typed draft in history
                     records.shift();
                 }
 
@@ -1261,9 +1632,9 @@
             }
         }
 
-        // ==========================================
-        // RENDER 3 TARGET LANGUAGE OUTPUT CARDS
-        // ==========================================
+        // =====================================================================
+        // 8. RENDER 3 SIMULTANEOUS TRANSLATION CARDS
+        // =====================================================================
         function displayTranslationResult(record) {
             currentTranslationRecord = record;
             const srcMeta = getLangMeta(record.sourceLang);
@@ -1274,23 +1645,20 @@
                 : 'ကျန် (၃) ဘာသာသို့ အလိုအလျောက် ပြန်ဆိုပြီးပါပြီ';
 
             if (record.isImage && record.extractedOriginalText) {
-                extractedCardTitle.innerHTML = `<i data-lucide="scan-text" class="w-4 h-4 text-blue-600"></i> ပုံထဲမှ ဖတ်ယူရရှိသော မူရင်းစာသား`;
+                extractedCardTitle.textContent = '📷 ပုံထဲမှ ဖတ်ယူရရှိသော မူရင်းစာသား';
                 extractedTextContent.textContent = record.extractedOriginalText;
                 extractedTextContent.className = `text-sm sm:text-base text-slate-800 whitespace-pre-wrap ${srcMeta.fontClass}`;
                 extractedTextCard.classList.remove('hidden');
-                if (window.lucide) lucide.createIcons();
             } else if ((record.sourceLang === 'th' && record.pronunciation) || (record.sourceLang === 'km' && record.kmPronunciation)) {
                 const pronText = record.sourceLang === 'th' ? `ထိုင်းအသံထွက်: ${record.pronunciation}` : `ကမ္ဘောဒီးယားအသံထွက်: ${record.kmPronunciation}`;
-                extractedCardTitle.innerHTML = `<i data-lucide="volume-2" class="w-4 h-4 text-blue-600"></i> အသံထွက်ဖတ်နည်း`;
+                extractedCardTitle.textContent = '🔊 အသံထွက်ဖတ်နည်း';
                 extractedTextContent.textContent = pronText;
-                extractedTextContent.className = `text-xs sm:text-sm text-slate-600 italic`;
+                extractedTextContent.className = 'text-xs sm:text-sm text-slate-600 italic';
                 extractedTextCard.classList.remove('hidden');
-                if (window.lucide) lucide.createIcons();
             } else {
                 extractedTextCard.classList.add('hidden');
             }
 
-            // Determine the other 3 target languages
             const targetCodes = ALL_LANGUAGES.filter(code => code !== record.sourceLang);
 
             targetCodes.forEach((code, idx) => {
@@ -1328,12 +1696,12 @@
                 bookmarkStarIcon.classList.remove('text-slate-400');
                 bookmarkStarIcon.classList.add('text-amber-500', 'fill-amber-400');
                 bookmarkCurrentBtn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
-                bookmarkBtnLabel.textContent = 'မှတ်သားပြီးပါပြီ (Saved)';
+                bookmarkBtnLabel.textContent = '⭐ မှတ်ထားပြီးပါပြီ';
             } else {
                 bookmarkStarIcon.classList.add('text-slate-400');
                 bookmarkStarIcon.classList.remove('text-amber-500', 'fill-amber-400');
                 bookmarkCurrentBtn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-900');
-                bookmarkBtnLabel.textContent = 'စကားလုံး မှတ်သားမည်';
+                bookmarkBtnLabel.textContent = '⭐ မှတ်ထားမည်';
             }
         }
 
@@ -1350,7 +1718,7 @@
         });
 
         // =====================================================================
-        // LIVE INTERVIEW & TWO-WAY SPEECH RECOGNITION ENGINE
+        // 9. TAB 2: LIVE INTERVIEW & TWO-WAY CONVERSATION MODE
         // =====================================================================
         const interviewerLangSelect = document.getElementById('interviewerLangSelect');
         const candidateLangSelect = document.getElementById('candidateLangSelect');
@@ -1375,10 +1743,9 @@
 
         let interviewMessages = [];
         let recognition = null;
-        let activeSpeakerRole = null; // 'interviewer' | 'candidate' | null
+        let activeSpeakerRole = null;
         let isExplicitlyStopped = false;
 
-        // Render HR Preset Questions Pills
         function renderPresetQuestions() {
             presetQuestionsGrid.innerHTML = INTERVIEW_PRESETS.map((q, index) => `
                 <button type="button" data-preset-idx="${index}" class="preset-q-btn text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-medium text-slate-700 hover:text-blue-700 transition-all active:scale-95 lang-my">
@@ -1413,11 +1780,8 @@
 
                 for (let i = event.resultIndex; i < event.results.length; ++i) {
                     const transcript = event.results[i][0].transcript;
-                    if (event.results[i].isFinal) {
-                        finalTranscript += transcript;
-                    } else {
-                        interimTranscript += transcript;
-                    }
+                    if (event.results[i].isFinal) finalTranscript += transcript;
+                    else interimTranscript += transcript;
                 }
 
                 if (interimTranscript) {
@@ -1434,10 +1798,7 @@
             };
 
             rec.onerror = (event) => {
-                if (event.error === 'no-speech') {
-                    return; // Ignore silence when continuous
-                }
-                console.warn('Speech recognition error:', event.error);
+                if (event.error === 'no-speech') return;
                 if (event.error === 'not-allowed') {
                     showToast('မိုက်ခရိုဖုန်း (Microphone) အသုံးပြုခွင့် ခွင့်ပြုပေးပါ', 'error');
                     stopSpeechRecognition();
@@ -1445,7 +1806,6 @@
             };
 
             rec.onend = () => {
-                // If continuous mode is enabled for candidate (or active), automatically restart listening
                 if (!isExplicitlyStopped && activeSpeakerRole) {
                     const shouldContinue = activeSpeakerRole === 'candidate' ? continuousListenToggle.checked : false;
                     if (shouldContinue) {
@@ -1470,17 +1830,13 @@
                 return;
             }
 
-            // Toggle off if clicking the same active button
             if (activeSpeakerRole === role) {
                 stopSpeechRecognition();
                 return;
             }
 
             stopSpeechRecognition();
-
-            if (!recognition) {
-                recognition = setupSpeechRecognition();
-            }
+            if (!recognition) recognition = setupSpeechRecognition();
 
             activeSpeakerRole = role;
             isExplicitlyStopped = false;
@@ -1490,26 +1846,24 @@
             recognition.lang = meta.speechCode;
             recognition.continuous = (role === 'candidate' && continuousListenToggle.checked);
 
-            // Update UI
             liveListeningBanner.classList.remove('hidden');
             liveInterimText.textContent = 'စကားစတင် ပြောဆိုနိုင်ပါပြီ...';
 
             if (role === 'interviewer') {
                 liveListeningWho.textContent = `🎙️ မိမိဘက် (မေးမြန်းသူ) အသံဖမ်းနေသည် - ${meta.name}`;
                 micInterviewerBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-                micInterviewerBtn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
+                micInterviewerBtn.classList.add('bg-rose-600', 'hover:bg-rose-700');
                 micInterviewerLabel.textContent = 'အသံဖမ်းနေပါသည်... (နှိပ်၍ရပ်ပါ)';
             } else {
                 liveListeningWho.textContent = `👂 တစ်ဖက်လူ စကားဖမ်းယူ ဘာသာပြန်နေသည် - ${meta.name}`;
                 micCandidateBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-                micCandidateBtn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'animate-pulse');
+                micCandidateBtn.classList.add('bg-rose-600', 'hover:bg-rose-700');
                 micCandidateLabel.textContent = 'တစ်ဖက်လူ စကားနားထောင်နေသည်...';
             }
 
             try {
                 recognition.start();
             } catch (err) {
-                console.warn('Recognition start error:', err);
                 resetMicButtonsUI();
                 quickChatSpeakerSelect.value = role;
                 interviewManualInput.focus();
@@ -1521,9 +1875,7 @@
             isExplicitlyStopped = true;
             activeSpeakerRole = null;
             if (recognition) {
-                try {
-                    recognition.stop();
-                } catch (e) {}
+                try { recognition.stop(); } catch (e) {}
             }
             resetMicButtonsUI();
         }
@@ -1534,14 +1886,13 @@
             micInterviewerLabel.textContent = 'မေးခွန်းပြောရန် (နှိပ်ပါ)';
 
             micCandidateBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-md shadow-emerald-600/20 transition-all lang-my';
-            micCandidateLabel.textContent = 'တစ်ဖက်လူ စကားဖမ်းရန် (နှိပ်ပါ)';
+            micCandidateLabel.textContent = 'တစ်ဖက်လူ စကားဖမ်းရန် 🎙️';
         }
 
         micInterviewerBtn.addEventListener('click', () => startSpeechRecognition('interviewer'));
         micCandidateBtn.addEventListener('click', () => startSpeechRecognition('candidate'));
         stopListeningBtn.addEventListener('click', stopSpeechRecognition);
 
-        // Process spoken or manually entered interview utterance
         async function handleInterviewUtterance(role, text, forcedLang = null) {
             if (!text || !text.trim()) return;
 
@@ -1565,7 +1916,6 @@
                 interviewMessages.push(msg);
                 renderInterviewTranscript();
 
-                // Save into general history automatically as well
                 records.unshift({
                     id: 'rec-' + Date.now(),
                     timestamp: Date.now(),
@@ -1582,11 +1932,9 @@
                 });
                 saveRecords();
 
-                // Speak translated reply aloud if auto-speak is checked
                 if (autoSpeakReplyToggle.checked && listenerLang !== speakerLang) {
                     speakText(msg.listenerText, listenerLang);
                 }
-
             } catch (err) {
                 showToast('တိုက်ရိုက်ဘာသာပြန်ရာတွင် အင်တာနက်စစ်ဆေးပါ', 'error');
             }
@@ -1613,23 +1961,19 @@
                                 <span class="lang-my">${isInterviewer ? '🧑‍💼 မိမိဘက် (မေးမြန်းသူ)' : '👤 တစ်ဖက်လူ (ဖြေကြားသူ)'} • ${spkMeta.flag} ${spkMeta.short}</span>
                                 <span class="text-slate-400 font-normal">${msg.time}</span>
                             </div>
-
-                            <!-- Original Spoken Text -->
                             <p class="text-xs sm:text-sm text-slate-600 mb-2 pb-2 border-b border-slate-200/70 ${spkMeta.fontClass}">
                                 ${escapeHtml(msg.originalText)}
                             </p>
-
-                            <!-- Translated Text for Listener -->
                             <div class="flex items-start justify-between gap-2">
                                 <p class="text-sm sm:text-base font-bold text-slate-900 ${lstMeta.fontClass}">
                                     ${lstMeta.flag} ${escapeHtml(msg.listenerText)}
                                 </p>
                                 <div class="flex items-center gap-1 shrink-0">
-                                    <button onclick="speakInterviewMsg('${msg.id}')" class="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-600 hover:text-blue-600 shadow-2xs transition-colors" title="အသံထွက်နားထောင်ရန်">
-                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                    <button type="button" onclick="speakInterviewMsg('${msg.id}')" class="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-600 hover:text-blue-600 shadow-2xs transition-colors" title="အသံနားထောင်ရန်">
+                                        🔊
                                     </button>
-                                    <button onclick="copyTextById('${msg.id}')" class="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-600 hover:text-blue-600 shadow-2xs transition-colors" title="ကူးယူရန်">
-                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <button type="button" onclick="copyTextById('${msg.id}')" class="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-600 hover:text-blue-600 shadow-2xs transition-colors" title="ကူးယူရန်">
+                                        📋
                                     </button>
                                 </div>
                             </div>
@@ -1638,7 +1982,6 @@
                 `;
             }).join('');
 
-            if (window.lucide) lucide.createIcons();
             interviewTranscriptList.scrollTop = interviewTranscriptList.scrollHeight;
         }
 
@@ -1652,7 +1995,6 @@
             if (msg) copyTextToClipboard(`${msg.originalText}\n${msg.listenerText}`);
         };
 
-        // Manual text send inside Interview Mode
         async function sendManualInterviewText() {
             const val = interviewManualInput.value.trim();
             if (!val) return;
@@ -1697,9 +2039,9 @@
             showToast('အင်တာဗျူး မှတ်တမ်းဖိုင်ကို ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ');
         });
 
-        // ==========================================
-        // HISTORY & SAVED VOCABULARY DRAWER + CSV EXPORT
-        // ==========================================
+        // =====================================================================
+        // 10. SAVED WORDS & HISTORY DRAWER + UTF-8 BOM CSV EXPORT
+        // =====================================================================
         function openDrawer(defaultTab = 'saved') {
             drawerFilter = defaultTab;
             updateDrawerTabStyles();
@@ -1773,7 +2115,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('စကားလုံးစာရင်းကို CSV ဖိုင်အဖြစ် သိမ်းဆည်းပြီးပါပြီ');
+            showToast('စကားလုံးစာရင်းကို Excel CSV ဖိုင်အဖြစ် သိမ်းဆည်းပြီးပါပြီ');
         });
 
         clearHistoryBtn.addEventListener('click', () => {
@@ -1811,34 +2153,30 @@
             if (filtered.length === 0) {
                 drawerListContainer.innerHTML = `
                     <div class="text-center py-12 px-4">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                            <i data-lucide="inbox" class="w-6 h-6"></i>
-                        </div>
                         <p class="text-sm font-semibold text-slate-700 lang-my">
                             ${drawerFilter === 'saved' ? 'မှတ်သားထားသော စကားလုံး မရှိသေးပါ' : 'ဘာသာပြန် မှတ်တမ်း မရှိသေးပါ'}
                         </p>
                         <p class="text-xs text-slate-500 mt-1 lang-my">
-                            ဘာသာပြန်ပြီးနောက် ကြယ်ပွင့် (⭐) ကိုနှိပ်၍ စကားလုံးများကို သိမ်းဆည်းနိုင်ပါသည်
+                            ဘာသာပြန်ပြီးနောက် ⭐ ကိုနှိပ်၍ စကားလုံးများကို သိမ်းဆည်းနိုင်ပါသည်
                         </p>
                     </div>
                 `;
-                if (window.lucide) lucide.createIcons();
                 return;
             }
 
             drawerListContainer.innerHTML = filtered.map(item => `
-                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-2xs hover:border-blue-300 transition-all group">
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-2xs hover:border-blue-300 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">
                             ${getLangMeta(item.sourceLang).flag} ${getLangMeta(item.sourceLang).short}
                             ${item.isImage ? '• 📷 ပုံ' : ''}
                         </span>
                         <div class="flex items-center gap-1">
-                            <button onclick="toggleRecordBookmark('${item.id}')" class="p-1.5 rounded-lg hover:bg-amber-50 transition-colors" title="မှတ်သားရန်">
-                                <i data-lucide="star" class="w-4 h-4 ${item.isSaved ? 'text-amber-500 fill-amber-400' : 'text-slate-300'}"></i>
+                            <button type="button" onclick="toggleRecordBookmark('${item.id}')" class="p-1.5 rounded-lg hover:bg-amber-50 transition-colors text-sm" title="မှတ်သားရန်">
+                                ${item.isSaved ? '⭐' : '☆'}
                             </button>
-                            <button onclick="deleteRecord('${item.id}')" class="p-1.5 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="ဖျက်ရန်">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <button type="button" onclick="deleteRecord('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors text-xs" title="ဖျက်ရန်">
+                                🗑️
                             </button>
                         </div>
                     </div>
@@ -1851,8 +2189,6 @@
                     </div>
                 </div>
             `).join('');
-
-            if (window.lucide) lucide.createIcons();
         }
 
         function renderRecentQuickList() {
@@ -1867,7 +2203,7 @@
                     <div class="space-y-1">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-semibold text-slate-400">${getLangMeta(item.sourceLang).flag} ${getLangMeta(item.sourceLang).short}</span>
-                            ${item.isSaved ? '<i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-400"></i>' : ''}
+                            ${item.isSaved ? '<span class="text-xs">⭐</span>' : ''}
                         </div>
                         <p class="text-sm font-semibold text-slate-800 lang-th line-clamp-1">🇹🇭 ${escapeHtml(item.th)}</p>
                         <p class="text-xs text-slate-600 lang-my line-clamp-1">🇲🇲 ${escapeHtml(item.my)}</p>
@@ -1876,13 +2212,11 @@
                     <p class="text-[11px] text-slate-400 lang-en line-clamp-1 pt-1 border-t border-slate-100">🇬🇧 ${escapeHtml(item.en)}</p>
                 </div>
             `).join('');
-
-            if (window.lucide) lucide.createIcons();
         }
 
         function escapeHtml(str) {
             if (!str) return '';
-            return str
+            return String(str)
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
@@ -1921,10 +2255,10 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        // Initial render
+        // Initial Render
         updateBadgesAndLists();
         updateInputStatusUI();
-        });
+    });
     </script>
 </body>
 </html>
