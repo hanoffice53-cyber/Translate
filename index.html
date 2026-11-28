@@ -12,19 +12,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Tesseract.js for Standalone Client-Side Image OCR (Thai + Myanmar + English + Khmer) -->
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <style>
         body {
             font-family: 'Inter', 'Noto Sans Myanmar', 'Noto Sans Thai', 'Noto Sans Khmer', sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+            -webkit-tap-highlight-color: transparent;
         }
         .lang-my { font-family: 'Noto Sans Myanmar', sans-serif; line-height: 1.75; }
         .lang-th { font-family: 'Noto Sans Thai', sans-serif; line-height: 1.7; }
         .lang-en { font-family: 'Inter', sans-serif; line-height: 1.6; }
         .lang-km { font-family: 'Noto Sans Khmer', sans-serif; line-height: 1.85; }
-
+        button, select, input, textarea { touch-action: manipulation; }
         /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -69,6 +69,21 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Mobile Restricted Viewer / In-App Browser Warning Banner -->
+    <div id="mobileViewerWarning" class="hidden bg-amber-50 border-b border-amber-300 px-4 py-3 text-amber-950">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-start gap-2.5">
+                <span class="text-lg leading-none">📱</span>
+                <p class="lang-my font-medium">
+                    <b>ဖုန်းဖြင့် အသုံးပြုနေပါသလား?</b> ဖိုင်ကို Messenger/File Preview ထဲတွင် ဖွင့်ထားပါက ရပ်တန့်နိုင်ပါသည်။ အပြည့်အဝ အလုပ်လုပ်ရန် <b>Chrome</b> သို့မဟုတ် <b>Safari</b> ဖြင့် ဖွင့်ပါ။
+                </p>
+            </div>
+            <button id="dismissMobileWarnBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-bold text-xs shrink-0 lang-my">
+                နားလည်ပါပြီ
+            </button>
+        </div>
+    </div>
 
     <!-- Top Navigation Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
@@ -209,16 +224,21 @@
             </div>
 
             <!-- Bottom Toolbar inside Input Box -->
-            <div class="px-4 sm:px-6 py-3 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
+            <div class="px-4 sm:px-6 py-3 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
                     <input type="file" id="imageFileInput" accept="image/*" class="hidden">
                     
-                    <button type="button" id="uploadImageBtn" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 active:scale-95 text-slate-700 text-xs sm:text-sm font-medium shadow-2xs transition-all">
-                        <i data-lucide="image-plus" class="w-4 h-4 text-blue-600"></i>
-                        <span class="lang-my">ပုံထည့်ရန် (ID / နိုင်ငံကူးလက်မှတ် / စာရွက်)</span>
+                    <button type="button" id="uploadImageBtn" class="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 active:scale-95 text-slate-700 text-xs sm:text-sm font-medium shadow-2xs transition-all">
+                        <i data-lucide="camera" class="w-4 h-4 text-blue-600"></i>
+                        <span class="lang-my">ပုံ / ကင်မရာ</span>
                     </button>
 
-                    <button type="button" id="speakSourceBtn" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-600 transition-all hidden" title="အသံထွက်နားထောင်ရန်">
+                    <button type="button" id="quickVoiceInputBtn" class="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-xs sm:text-sm font-semibold shadow-2xs transition-all">
+                        <i data-lucide="mic" class="w-4 h-4 text-indigo-600"></i>
+                        <span id="quickVoiceBtnLabel" class="lang-my">အသံဖြင့်ပြောရန်</span>
+                    </button>
+
+                    <button type="button" id="speakSourceBtn" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-600 transition-all hidden" title="အသံထွက်နားထောင်ရန်">
                         <i data-lucide="volume-2" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -226,7 +246,7 @@
                 <div class="flex items-center gap-3 ml-auto">
                     <span id="charCount" class="text-xs text-slate-400 font-medium">0 / 3000</span>
                     
-                    <button type="button" id="translateBtn" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-medium text-xs sm:text-sm shadow-xs transition-all disabled:opacity-50 disabled:pointer-events-none">
+                    <button type="button" id="translateBtn" class="min-h-[44px] flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-xs transition-all disabled:opacity-50 disabled:pointer-events-none">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                         <span class="lang-my">ချက်ချင်းပြန်မည်</span>
                     </button>
@@ -491,13 +511,13 @@
             </div>
 
             <!-- Manual Type Box inside Interview Mode (in case mic isn't used) -->
-            <div class="p-3 sm:p-4 bg-white border-t border-slate-100 flex items-center gap-2">
-                <select id="quickChatSpeakerSelect" class="px-2.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none lang-my">
-                    <option value="interviewer">မိမိဘက် (HR)</option>
-                    <option value="candidate">တစ်ဖက်လူ</option>
+            <div class="p-3 sm:p-4 bg-white border-t border-slate-100 flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <select id="quickChatSpeakerSelect" class="min-h-[44px] px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none lang-my">
+                    <option value="candidate" selected>👤 တစ်ဖက်လူ</option>
+                    <option value="interviewer">🧑‍💼 မိမိဘက် (HR)</option>
                 </select>
-                <input type="text" id="interviewManualInput" placeholder="အသံမသုံးလိုပါက စာရိုက်၍ Enter နှိပ်ပါ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-400 focus:bg-white lang-my">
-                <button id="interviewManualSendBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 lang-my">
+                <input type="text" id="interviewManualInput" placeholder="ဖုန်းကီးဘုတ်မိုက် 🎤 သို့မဟုတ် စာရိုက်၍ ပို့ပါ..." class="min-h-[44px] flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-400 focus:bg-white lang-my">
+                <button id="interviewManualSendBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 lang-my">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span>ပို့မည်</span>
                 </button>
@@ -565,9 +585,36 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
         // Initialize Lucide Icons safely
-        if (window.lucide) {
-            lucide.createIcons();
+        try {
+            if (window.lucide) lucide.createIcons();
+        } catch (e) {}
+
+        // ==========================================
+        // MOBILE BROWSER / RESTRICTED VIEWER DETECTION
+        // ==========================================
+        const mobileViewerWarning = document.getElementById('mobileViewerWarning');
+        const dismissMobileWarnBtn = document.getElementById('dismissMobileWarnBtn');
+        const ua = navigator.userAgent || '';
+        const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+        const isInAppOrFileViewer = isMobileDevice && (
+            window.location.protocol === 'file:' ||
+            /FBAN|FBAV|Line|Telegram|Messenger|MicroMessenger|wv\)/i.test(ua)
+        );
+
+        if (isInAppOrFileViewer && mobileViewerWarning) {
+            mobileViewerWarning.classList.remove('hidden');
         }
+        if (dismissMobileWarnBtn) {
+            dismissMobileWarnBtn.addEventListener('click', () => {
+                mobileViewerWarning.classList.add('hidden');
+            });
+        }
+
+        // Global safety net so unhandled promise rejections never freeze mobile UI
+        window.addEventListener('unhandledrejection', (event) => {
+            event.preventDefault();
+            console.warn('Handled async fallback:', event.reason);
+        });
 
         // ==========================================
         // STATE & CONFIGURATION (4 LANGUAGES: TH, MY, KM, EN)
@@ -581,34 +628,7 @@
         let lastRunWasImageOCR = false;
         let autoTranslateDebounceTimer = null;
         let lastAutoTranslatedQuery = '';
-
-        // Built-in 4-Language Offline Dictionary (Greetings + HR / Interview Phrases)
-        const OFFLINE_DICTIONARY = [
-            { th: 'สวัสดีครับ / สวัสดีค่ะ', my: 'မင်္ဂလာပါ', km: 'សួស្តី (Suosdei)', en: 'Hello', pron: 'Sa-wat-dee' },
-            { th: 'ขอบคุณครับ / ขอบคุณค่ะ', my: 'ကျေးဇူးတင်ပါတယ်', km: 'អរគុណ (Orkun)', en: 'Thank you', pron: 'Khob khun' },
-            { th: 'คุณชื่ออะไรครับ', my: 'နာမည် ဘယ်လိုခေါ်ပါသလဲ', km: 'តើអ្នកឈ្មោះអ្វី?', en: 'What is your name?', pron: 'Khun chue a-rai' },
-            { th: 'เคยทำงานอะไรมาก่อนครับ', my: 'အရင်က ဘာအလုပ် လုပ်ခဲ့ဖူးပါသလဲ', km: 'តើអ្នកធ្លាប់ធ្វើការអ្វីពីមុនមក?', en: 'What kind of work have you done before?', pron: 'Khoei tham-ngan a-rai ma kon' },
-            { th: 'พูดภาษาไทยได้ไหม', my: 'ထိုင်းစကား ပြောတတ်ပါသလား', km: 'តើអ្នកចេះនិយាយភាសាថៃទេ?', en: 'Can you speak Thai?', pron: 'Phut pha-sa Thai dai mai' },
-            { th: 'ทำโอที (OT) ได้ไหมครับ', my: 'အချိန်ပို (OT) ဆင်းနိုင်ပါသလား', km: 'តើអ្នកអាចធ្វើការថែមម៉ោង (OT) បានទេ?', en: 'Can you work overtime (OT)?', pron: 'Tham OT dai mai' },
-            { th: 'เริ่มงานได้วันไหนครับ', my: 'ဘယ်နေ့ အလုပ်စဆင်းနိုင်မလဲ', km: 'តើអ្នកអាចចាប់ផ្តើមធ្វើការនៅថ្ងៃណា?', en: 'When can you start working?', pron: 'Roem ngan dai wan nai' },
-            { th: 'ขอดูพาสปอร์ตหรือบัตรประชาชนหน่อยครับ', my: 'နိုင်ငံကူးလက်မှတ် (Passport) သို့မဟုတ် မှတ်ပုံတင် ပြပေးပါ', km: 'សូមមើលលិខិតឆ្លងដែន ឬអត្តសញ្ញាណប័ណ្ណរបស់អ្នក', en: 'May I see your passport or ID card?', pron: 'Kho du passport noi' },
-            { th: 'ไม่เป็นไร', my: 'ရပါတယ် / ကိစ္စမရှိပါဘူး', km: 'មិនអីទេ (Min ei te)', en: 'No problem', pron: 'Mai pen rai' },
-            { th: 'เข้าใจแล้ว', my: 'နားလည်ပါပြီ', km: 'ខ្ញុំយល់ហើយ (Knhom yol haey)', en: 'I understand', pron: 'Khao-jai laew' },
-            { th: 'ไม่เข้าใจ', my: 'နားမလည်ပါဘူး', km: 'ខ្ញុំមិនយល់ទេ (Knhom min yol te)', en: 'I do not understand', pron: 'Mai khao-jai' }
-        ];
-
-        // HR Interview Preset Questions (Myanmar primary labels, auto-translated & spoken to candidate)
-        const INTERVIEW_PRESETS = [
-            { my: 'နာမည် ဘယ်လိုခေါ်ပါသလဲ?', th: 'คุณชื่ออะไรครับ', en: 'What is your name?', km: 'តើអ្នកឈ្មោះអ្វី?' },
-            { my: 'အသက် ဘယ်လောက်ရှိပြီလဲ?', th: 'คุณอายุเท่าไหร่ครับ', en: 'How old are you?', km: 'តើអ្នកអាយុប៉ុន្មានហើយ?' },
-            { my: 'အရင်က ဘာအလုပ် လုပ်ခဲ့ဖူးပါသလဲ?', th: 'เคยทำงานอะไรมาก่อนครับ', en: 'What work experience do you have?', km: 'តើអ្នកធ្លាប់ធ្វើការអ្វីពីមុនមក?' },
-            { my: 'ထိုင်းစကား နားလည်ပါသလား?', th: 'เข้าใจภาษาไทยไหมครับ', en: 'Do you understand Thai?', km: 'តើអ្នកយល់ភាសាថៃទេ?' },
-            { my: 'အချိန်ပို (OT) ဆင်းနိုင်ပါသလား?', th: 'ทำโอทีได้ไหมครับ', en: 'Can you work overtime (OT)?', km: 'តើអ្នកអាចធ្វើការថែមម៉ោង (OT) បានទេ?' },
-            { my: 'ဘယ်နေ့ အလုပ်စဆင်းနိုင်မလဲ?', th: 'เริ่มงานได้วันไหนครับ', en: 'When can you start work?', km: 'តើអ្នកអាចចាប់ផ្តើមធ្វើការនៅថ្ងៃណា?' },
-            { my: 'နိုင်ငံကူးလက်မှတ် / စာရွက်စာတမ်း အစုံရှိပါသလား?', th: 'มีพาสปอร์ตและเอกสารครบไหมครับ', en: 'Do you have complete passport and documents?', km: 'តើអ្នកមានលិខិតឆ្លងដែន និងឯកសារគ្រប់គ្រាន់ទេ?' },
-            { my: 'ကျန်းမာရေး ကောင်းမွန်ပါသလား?', th: 'สุขภาพแข็งแรงดีไหมครับ', en: 'Are you in good health?', km: 'តើសុខភាពរបស់អ្នកល្អទេ?' }
-        ];
-
+        let memoryFallbackRecords = [];
         // Load saved records from localStorage
         let records = loadRecords();
 
@@ -670,6 +690,8 @@
         const pasteBtn = document.getElementById('pasteBtn');
         const charCount = document.getElementById('charCount');
         const translateBtn = document.getElementById('translateBtn');
+        const quickVoiceInputBtn = document.getElementById('quickVoiceInputBtn');
+        const quickVoiceBtnLabel = document.getElementById('quickVoiceBtnLabel');
         const speakSourceBtn = document.getElementById('speakSourceBtn');
         const connectionStatusBadge = document.getElementById('connectionStatusBadge');
 
@@ -744,180 +766,14 @@
         const recentQuickList = document.getElementById('recentQuickList');
 
         // ==========================================
-        // APP VIEW SWITCHING (TEXT/IMAGE vs LIVE INTERVIEW)
-        // ==========================================
-        modeTextBtn.addEventListener('click', () => {
-            stopSpeechRecognition();
-            modeTextBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-600 shadow-xs transition-all lang-my';
-            modeInterviewBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my';
-            textTranslatorView.classList.remove('hidden');
-            interviewModeView.classList.add('hidden');
-        });
-
-        modeInterviewBtn.addEventListener('click', () => {
-            modeInterviewBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-rose-600 shadow-xs transition-all lang-my';
-            modeTextBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all lang-my';
-            textTranslatorView.classList.add('hidden');
-            interviewModeView.classList.remove('hidden');
-        });
-
-        // ==========================================
-        // ONLINE / OFFLINE STATUS INDICATOR
-        // ==========================================
-        function updateConnectionBadge(mode = null) {
-            if (!connectionStatusBadge) return;
-            const isOnline = navigator.onLine;
-            if (mode === 'offline' || !isOnline) {
-                connectionStatusBadge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
-                connectionStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span class="lang-my">Offline အဘိဓာန်စနစ်</span>`;
-            } else {
-                connectionStatusBadge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
-                connectionStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span class="lang-my">အွန်လိုင်း ချိတ်ဆက်ထားသည်</span>`;
-            }
-        }
-        window.addEventListener('online', () => updateConnectionBadge('online'));
-        window.addEventListener('offline', () => updateConnectionBadge('offline'));
-        updateConnectionBadge();
-
-        // ==========================================
-        // HELPER FUNCTIONS (4-LANGUAGE DETECTION & TTS)
-        // ==========================================
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const bgClass = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
-            toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 lang-my`;
-            toast.innerHTML = `<span>${message}</span>`;
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 2800);
-        }
-
-        function copyTextToClipboard(text) {
-            if (!text) return;
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('စာသားကို ကူးယူပြီးပါပြီ (Copied!)');
-            } catch (err) {
-                showToast('ကူးယူ၍ မရပါ', 'error');
-            }
-            document.body.removeChild(textarea);
-        }
-
-        function detectLanguageScript(text) {
-            if (!text || !text.trim()) return null;
-            const thaiMatches = (text.match(/[\u0E00-\u0E7F]/g) || []).length;
-            const myanmarMatches = (text.match(/[\u1000-\u109F\uAA60-\uAA7F]/g) || []).length;
-            const khmerMatches = (text.match(/[\u1780-\u17FF\u19E0-\u19FF]/g) || []).length;
-            const latinMatches = (text.match(/[A-Za-z]/g) || []).length;
-
-            const scores = [
-                { code: 'th', count: thaiMatches },
-                { code: 'my', count: myanmarMatches },
-                { code: 'km', count: khmerMatches },
-                { code: 'en', count: latinMatches * 0.6 }
-            ].sort((a, b) => b.count - a.count);
-
-            return scores[0].count > 0 ? scores[0].code : 'th';
-        }
-
-        function getLangMeta(code) {
-            const map = {
-                th: { name: 'ထိုင်း (Thai)', short: 'ထိုင်း', flag: '🇹🇭', fontClass: 'lang-th', speechCode: 'th-TH' },
-                my: { name: 'မြန်မာ (Myanmar)', short: 'မြန်မာ', flag: '🇲🇲', fontClass: 'lang-my', speechCode: 'my-MM' },
-                km: { name: 'ကမ္ဘောဒီးယား (Khmer)', short: 'ကမ္ဘောဒီးယား', flag: '🇰🇭', fontClass: 'lang-km', speechCode: 'km-KH' },
-                en: { name: 'အင်္ဂလိပ် (English)', short: 'အင်္ဂလိပ်', flag: '🇬🇧', fontClass: 'lang-en', speechCode: 'en-US' }
-            };
-            return map[code] || map.th;
-        }
-
-        let currentFallbackAudio = null;
-
-        function speakText(text, langCode, btnElement = null) {
-            if (!text) return;
-
-            if (currentFallbackAudio) {
-                currentFallbackAudio.pause();
-                currentFallbackAudio = null;
-            }
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-            document.querySelectorAll('.speaking-indicator').forEach(el => el.classList.remove('speaking-indicator', 'text-blue-600'));
-
-            const meta = getLangMeta(langCode);
-            const voices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
-            const hasNativeVoice = voices.some(v => v.lang && v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
-
-            if (btnElement) {
-                btnElement.classList.add('speaking-indicator', 'text-blue-600');
-            }
-
-            const clearIndicator = () => {
-                if (btnElement) btnElement.classList.remove('speaking-indicator', 'text-blue-600');
-            };
-
-            // Use Google Translate TTS audio stream if browser lacks Khmer/Myanmar native voice
-            if (!hasNativeVoice && (langCode === 'km' || langCode === 'my' || langCode === 'th')) {
-                const chunk = text.slice(0, 180);
-                const audioUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(langCode)}&q=${encodeURIComponent(chunk)}`;
-                const audio = new Audio(audioUrl);
-                currentFallbackAudio = audio;
-                audio.onended = clearIndicator;
-                audio.onerror = () => {
-                    clearIndicator();
-                    fallbackBrowserSpeech(text, meta.speechCode, clearIndicator);
-                };
-                audio.play().catch(() => {
-                    fallbackBrowserSpeech(text, meta.speechCode, clearIndicator);
-                });
-                return;
-            }
-
-            fallbackBrowserSpeech(text, meta.speechCode, clearIndicator);
-        }
-
-        function fallbackBrowserSpeech(text, speechCode, onDone) {
-            if (!('speechSynthesis' in window)) {
-                onDone();
-                return;
-            }
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = speechCode;
-            utterance.rate = 0.92;
-            utterance.onend = onDone;
-            utterance.onerror = onDone;
-            window.speechSynthesis.speak(utterance);
-        }
-
-        // Preload voices
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.getVoices();
-            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-        }
-
-        // ==========================================
-        // LOCAL STORAGE MANAGEMENT
+        // LOCAL STORAGE MANAGEMENT (WITH SAFE IN-MEMORY FALLBACK)
         // ==========================================
         function loadRecords() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
+                const raw = window.localStorage ? localStorage.getItem(STORAGE_KEY) : null;
+                return raw ? JSON.parse(raw) : [...memoryFallbackRecords];
             } catch (e) {
-                return [];
+                return [...memoryFallbackRecords];
             }
         }
 
@@ -928,9 +784,12 @@
                     const unsaved = records.filter(r => !r.isSaved).slice(0, Math.max(20, 150 - saved.length));
                     records = [...saved, ...unsaved].sort((a, b) => b.timestamp - a.timestamp);
                 }
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                memoryFallbackRecords = [...records];
+                if (window.localStorage) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                }
             } catch (e) {
-                console.warn('Storage full', e);
+                memoryFallbackRecords = [...records];
             }
             updateBadgesAndLists();
         }
@@ -1057,81 +916,66 @@
             speakText(val, lang, speakSourceBtn);
         });
 
-        // Image Upload, Drag & Drop, and Paste Support
-        uploadImageBtn.addEventListener('click', () => imageFileInput.click());
+        // Mobile-Friendly Main Screen Voice Input Button
+        let mainVoiceRec = null;
+        let isMainVoiceListening = false;
 
-        imageFileInput.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (file) processImageFile(file);
-        });
-
-        removeImageBtn.addEventListener('click', () => {
-            clearImageAttachment();
-            updateInputStatusUI();
-        });
-
-        function clearImageAttachment() {
-            currentImageBase64 = null;
-            imageFileInput.value = '';
-            imagePreview.src = '';
-            imagePreviewWrapper.classList.add('hidden');
-            ocrProgressContainer.classList.add('hidden');
-            ocrProgressBar.style.width = '0%';
-        }
-
-        function processImageFile(file) {
-            if (!file.type.startsWith('image/')) {
-                showToast('ပုံဖိုင် (Image) သာ ရွေးချယ်ပါ', 'error');
+        quickVoiceInputBtn.addEventListener('click', () => {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                sourceText.focus();
+                showToast('ဖုန်းကီးဘုတ်အောက်ခြေရှိ မိုက်ခရိုဖုန်း (🎤) ကိုနှိပ်၍ အသံဖြင့်ပြောပါ');
                 return;
             }
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                const img = new Image();
-                img.onload = () => {
-                    const MAX_DIM = 1400;
-                    let width = img.width;
-                    let height = img.height;
-                    if (width > MAX_DIM || height > MAX_DIM) {
-                        if (width > height) {
-                            height = Math.round((height * MAX_DIM) / width);
-                            width = MAX_DIM;
-                        } else {
-                            width = Math.round((width * MAX_DIM) / height);
-                            height = MAX_DIM;
+
+            if (isMainVoiceListening && mainVoiceRec) {
+                try { mainVoiceRec.stop(); } catch (e) {}
+                return;
+            }
+
+            try {
+                mainVoiceRec = new SpeechRecognition();
+                const targetSpeechLang = selectedSourceLang === 'auto' ? 'my' : selectedSourceLang;
+                mainVoiceRec.lang = getLangMeta(targetSpeechLang).speechCode;
+                mainVoiceRec.interimResults = true;
+                mainVoiceRec.continuous = false;
+
+                mainVoiceRec.onstart = () => {
+                    isMainVoiceListening = true;
+                    quickVoiceInputBtn.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-200');
+                    quickVoiceInputBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600', 'animate-pulse');
+                    quickVoiceBtnLabel.textContent = 'နားထောင်နေသည်...';
+                };
+
+                mainVoiceRec.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = 0; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    if (transcript.trim()) {
+                        sourceText.value = transcript.trim();
+                        updateInputStatusUI();
+                        if (event.results[event.results.length - 1].isFinal) {
+                            performTranslation(false, false);
                         }
                     }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
-                    currentImageBase64 = compressedDataUrl;
-
-                    imagePreview.src = compressedDataUrl;
-                    imagePreviewWrapper.classList.remove('hidden');
-                    ocrStatusOverlay.textContent = 'ပုံပါစာသားကို ဖတ်၍ ဘာသာပြန်ပါမည်';
-                    updateInputStatusUI();
-                    showToast('ပုံထည့်သွင်းပြီးပါပြီ - စာသားဖတ်ယူနေပါသည်...');
-                    extractTextFromImageAndTranslate();
                 };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
 
-        window.addEventListener('paste', (e) => {
-            const items = e.clipboardData?.items;
-            if (!items) return;
-            for (const item of items) {
-                if (item.type.startsWith('image/')) {
-                    const file = item.getAsFile();
-                    if (file) {
-                        processImageFile(file);
-                        break;
-                    }
-                }
+                mainVoiceRec.onerror = () => {
+                    sourceText.focus();
+                    showToast('ဖုန်းကီးဘုတ်ရှိ မိုက်ခရိုဖုန်း (🎤) ဖြင့်လည်း တိုက်ရိုက်ပြောနိုင်ပါသည်');
+                };
+
+                mainVoiceRec.onend = () => {
+                    isMainVoiceListening = false;
+                    quickVoiceInputBtn.className = 'min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-xs sm:text-sm font-semibold shadow-2xs transition-all';
+                    quickVoiceBtnLabel.textContent = 'အသံဖြင့်ပြောရန်';
+                };
+
+                mainVoiceRec.start();
+            } catch (err) {
+                sourceText.focus();
+                showToast('ဖုန်းကီးဘုတ်ရှိ မိုက်ခရိုဖုန်း (🎤) ကိုနှိပ်၍ ပြောပါ');
             }
         });
 
@@ -1150,20 +994,64 @@
         });
 
         // ==========================================
-        // STANDALONE CLIENT-SIDE IMAGE OCR (THAI + MYANMAR + KHMER + ENGLISH)
+        // ON-DEMAND LAZY-LOADED CLIENT-SIDE IMAGE OCR (NEVER BLOCKS MOBILE STARTUP)
         // ==========================================
+        let tesseractLoadPromise = null;
+
+        function ensureTesseractLoaded() {
+            if (typeof window.Tesseract !== 'undefined') {
+                return Promise.resolve(window.Tesseract);
+            }
+            if (tesseractLoadPromise) {
+                return tesseractLoadPromise;
+            }
+            tesseractLoadPromise = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                script.async = true;
+                const timeout = setTimeout(() => {
+                    reject(new Error('OCR script load timeout'));
+                }, 12000);
+
+                script.onload = () => {
+                    clearTimeout(timeout);
+                    if (typeof window.Tesseract !== 'undefined') {
+                        resolve(window.Tesseract);
+                    } else {
+                        reject(new Error('Tesseract unavailable'));
+                    }
+                };
+                script.onerror = () => {
+                    clearTimeout(timeout);
+                    tesseractLoadPromise = null;
+                    reject(new Error('Failed to load OCR library'));
+                };
+                document.head.appendChild(script);
+            });
+            return tesseractLoadPromise;
+        }
+
         async function extractTextFromImageAndTranslate() {
             if (!currentImageBase64) return;
 
-            if (typeof Tesseract === 'undefined') {
-                showToast('ပုံဖတ်စနစ် (OCR Library) ကို ဖွင့်မရပါ၊ စာသားကို ရိုက်ထည့်နိုင်ပါသည်', 'error');
+            ocrProgressContainer.classList.remove('hidden');
+            ocrProgressBar.style.width = '8%';
+            ocrProgressPercent.textContent = '8%';
+            ocrProgressLabel.textContent = 'ပုံဖတ်စနစ်ကို ပြင်ဆင်နေပါသည်...';
+            ocrStatusOverlay.textContent = 'ပြင်ဆင်နေသည်...';
+
+            try {
+                await ensureTesseractLoaded();
+            } catch (loadErr) {
+                ocrProgressContainer.classList.add('hidden');
+                ocrStatusOverlay.textContent = 'အင်တာနက်လိုင်း စစ်ဆေးပါ';
+                showToast('ပုံဖတ်စနစ် ချိတ်ဆက်မရပါ - စာသားကို တိုက်ရိုက်ရိုက်ထည့်နိုင်ပါသည်', 'error');
                 return;
             }
 
-            ocrProgressContainer.classList.remove('hidden');
-            ocrProgressBar.style.width = '10%';
-            ocrProgressPercent.textContent = '10%';
-            ocrProgressLabel.textContent = 'ပုံထဲမှ စာသားများကို ဖတ်ယူနေပါသည် (Thai / Myanmar / Khmer / English)...';
+            ocrProgressBar.style.width = '15%';
+            ocrProgressPercent.textContent = '15%';
+            ocrProgressLabel.textContent = 'ပုံထဲမှ စာသားများကို ဖတ်ယူနေပါသည်...';
             ocrStatusOverlay.textContent = 'စာသားဖတ်ယူနေသည်...';
 
             try {
@@ -1173,15 +1061,22 @@
                     : selectedSourceLang === 'en' ? 'eng'
                     : 'tha+eng+khm+mya';
 
-                const result = await Tesseract.recognize(currentImageBase64, ocrLangs, {
+                const ocrPromise = window.Tesseract.recognize(currentImageBase64, ocrLangs, {
                     logger: (m) => {
                         if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                            const pct = Math.max(15, Math.round(m.progress * 100));
+                            const pct = Math.max(18, Math.round(m.progress * 100));
                             ocrProgressBar.style.width = `${pct}%`;
                             ocrProgressPercent.textContent = `${pct}%`;
                         }
                     }
                 });
+
+                // Prevent mobile freeze if OCR takes too long on low-memory phones
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error('OCR timeout')), 25000)
+                );
+
+                const result = await Promise.race([ocrPromise, timeoutPromise]);
 
                 const cleanedText = (result?.data?.text || '')
                     .replace(/\n{3,}/g, '\n\n')
@@ -1208,19 +1103,21 @@
             } catch (err) {
                 console.error('OCR Error:', err);
                 ocrStatusOverlay.textContent = 'စာသားဖတ်ယူမှု မအောင်မြင်ပါ';
-                showToast('ပုံဖတ်ယူရာတွင် အခက်အခဲရှိနေပါသည်', 'error');
+                showToast('ဖုန်းတွင် ပုံဖတ်ယူချိန် ကြာမြင့်နေပါသဖြင့် စာသားရိုက်ထည့်ပေးပါ', 'error');
                 ocrProgressContainer.classList.add('hidden');
             }
         }
 
         // ==========================================
-        // MULTI-PROVIDER CLIENT-SIDE 4-LANGUAGE TRANSLATION ENGINE
+        // MULTI-PROVIDER CLIENT-SIDE 4-LANGUAGE TRANSLATION ENGINE (4s MOBILE TIMEOUT)
         // ==========================================
-        async function fetchWithTimeout(url, timeoutMs = 8000) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
+        async function fetchWithTimeout(url, timeoutMs = 4200) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = setTimeout(() => {
+                if (controller) controller.abort();
+            }, timeoutMs);
             try {
-                const response = await fetch(url, { signal: controller.signal });
+                const response = await fetch(url, controller ? { signal: controller.signal } : {});
                 clearTimeout(timer);
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 return await response.json();
@@ -1232,60 +1129,7 @@
 
         async function translateViaGoogleGTX(text, srcLang, targetLang) {
             const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(srcLang)}&tl=${encodeURIComponent(targetLang)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
-            const data = await fetchWithTimeout(url, 8000);
-
-            if (!Array.isArray(data) || !Array.isArray(data[0])) {
-                throw new Error('Unexpected GTX response');
-            }
-
-            let translatedText = '';
-            let targetTransliteration = '';
-            let sourceTransliteration = '';
-
-            for (const segment of data[0]) {
-                if (Array.isArray(segment)) {
-                    if (segment[0]) translatedText += segment[0];
-                    if (segment[2]) targetTransliteration += segment[2];
-                    if (segment[3]) sourceTransliteration += segment[3];
-                }
-            }
-
-            if (!translatedText.trim()) {
-                throw new Error('Empty translation from GTX');
-            }
-
-            return {
-                text: translatedText.trim(),
-                targetPron: targetTransliteration.trim(),
-                sourcePron: sourceTransliteration.trim()
-            };
-        }
-
-        async function translateViaMyMemory(text, srcLang, targetLang) {
-            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(srcLang)}|${encodeURIComponent(targetLang)}`;
-            const data = await fetchWithTimeout(url, 8000);
-            const translated = data?.responseData?.translatedText;
-            if (!translated || translated.includes('INVALID LANGUAGE PAIR')) {
-                throw new Error('MyMemory failed');
-            }
-            return {
-                text: translated.trim(),
-                targetPron: '',
-                sourcePron: ''
-            };
-        }
-
-        function lookupOfflineDictionary(text, srcLang) {
-            const normalized = text.trim().toLowerCase();
-            return OFFLINE_DICTIONARY.find(entry => {
-                const candidate = (entry[srcLang] || '').toLowerCase();
-                return candidate === normalized || candidate.includes(normalized) || normalized.includes(candidate);
-            }) || null;
-        }
-
-        async function translatePairWithFailover(text, srcLang, targetLang) {
-            try {
-                const res = await translateViaGoogleGTX(text, srcLang, targetLang);
+            const data = await fetchWithTimeout(url, 4200);
                 updateConnectionBadge('online');
                 return res;
             } catch (e1) {
@@ -1325,17 +1169,17 @@
 
             translations[effectiveSource] = textInput;
             targetLangs.forEach((tLang, idx) => {
-                translations[tLang] = results[idx].text;
-                pronunciations[tLang] = results[idx].targetPron || '';
-                if (results[idx].sourcePron && !pronunciations[effectiveSource]) {
-                    pronunciations[effectiveSource] = results[idx].sourcePron;
-                }
-            });
-
+        async function translateViaMyMemory(text, srcLang, targetLang) {
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(srcLang)}|${encodeURIComponent(targetLang)}`;
+            const data = await fetchWithTimeout(url, 4200);
+            const translated = data?.responseData?.translatedText;
+            if (!translated || translated.includes('INVALID LANGUAGE PAIR')) {
+                throw new Error('MyMemory failed');
+            }
             return {
-                sourceLang: effectiveSource,
-                translations,
-                pronunciations
+                text: translated.trim(),
+                targetPron: '',
+                sourcePron: ''
             };
         }
 
@@ -1620,7 +1464,8 @@
         function startSpeechRecognition(role) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
-                showToast('သင့် Browser တွင် အသံဖမ်းစနစ် (Speech Recognition) မပံ့ပိုးပါ - အောက်ပါစာရိုက်ကွက်မှ ရိုက်ထည့်နိုင်ပါသည်', 'error');
+                showToast('ဖုန်း Browser တွင် တိုက်ရိုက်မိုက်မပံ့ပိုးပါ - အောက်ပါစာရိုက်ကွက်မှ ဖုန်းကီးဘုတ်မိုက် (🎤) ဖြင့် ပြောပါ');
+                quickChatSpeakerSelect.value = role;
                 interviewManualInput.focus();
                 return;
             }
@@ -1665,6 +1510,10 @@
                 recognition.start();
             } catch (err) {
                 console.warn('Recognition start error:', err);
+                resetMicButtonsUI();
+                quickChatSpeakerSelect.value = role;
+                interviewManualInput.focus();
+                showToast('အောက်ပါစာရိုက်ကွက်မှ ဖုန်းကီးဘုတ်မိုက် (🎤) ဖြင့်လည်း တိုက်ရိုက်ပြောနိုင်ပါသည်');
             }
         }
 
